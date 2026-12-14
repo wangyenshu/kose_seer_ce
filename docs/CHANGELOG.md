@@ -18,10 +18,16 @@
 - 推送目标是 `fork` 的 `main`（https://github.com/GoodThinking/kose_seer）。不要推到 BaiSugar 的 `origin`。
 - 用户已授权本项目默认交付流程：需求完成并验收通过后，直接提交、合并并推送最新`fork/main`，随后备份部署和验证，不再重复等待发布确认。仍须保留其他会话更新；目标、范围或风险发生实质变化，以及数据库或破坏性操作超出已有授权时，停止对应操作并重新确认。
 
+## 并入"地图体验完整化"候选，加载其余处理器（2026-12-14）
+
+- 下文"地图体验完整化（2026-10-25，开发验证）"的候选当时没有合并。现由 `scripts/integrate-world-experience.cjs` 应用到当前基线：`NieoCore.swf` 新增约 80 个类、改 50 余个类（FFDec 24.1.1 编译），服务端加载王者之塔、深海漩涡、小队训练、闭锁空间宝箱、任务 7、矿石出售、装备转换等处理器及其配置。与当前基线不同的地方见 [docs/FILLED_CONTENT.md](FILLED_CONTENT.md)"并入的地图体验完整化候选"。本服自定规则（每日礼物、赫星胶囊、西塔）已在 c480047 接入，候选的同一接线不再重复添加。
+- 另外加载好友与黑名单（2151–2155，INFORM 推送与离线补发）、邮件（2753–2756，按客户端格式重写）、放弃任务（2205，扩展到所有普通任务）和稀有精灵挑战（2421）。2158、2159 在客户端是"邀请前往"，原来注册在这两个号上的好友／黑名单列表处理器不加载。
+- 回归：`test-relations-mail`（新增）、`test-world-experience`（23 项）、`test-king-tower`（夹具补上与数据库一致的积累经验）、`test-training-party`、`test-native-training-runtime`、`test-training-task131`、`test-native-ore-sale`、`test-native-cloth-exchange`、`test-map-day-gifts`、`test-helka-capsule`、`test-closed-space-xita`。浏览器中以新号登录并进入 465（王者之塔守卫与记录查询）、102（贾斯汀的编队训练）、687、8（任务 94 可接）均无 AS3 错误。
+
 ## 客户端数据补全（2026-12-14）
 
 - 只填客户端或本仓库已有资料写明的内容，出处逐项见 [docs/FILLED_CONTENT.md](FILLED_CONTENT.md)：扭蛋机处理器未加载及奖池中三个不存在的物品；任务 3、25、79、81、83、84、89、95（刺蜂／锡蝶二选一）、98、133、300、401–407 的奖励；任务 134；地图 100 训练装置（类型 26）；赫星、时空精灵胶囊；地图 329 厄斯。
-- 没有数据的首领战、领取类型和任务原样保留，同一文档列出原因。本服自定规则的三项（334/339 每日礼物、地图 35 胶囊、闭锁空间西塔）未并入。
+- 没有数据的首领战、领取类型和任务原样保留，同一文档列出原因。本服自定规则的三项（334/339 每日礼物、地图 35 胶囊、闭锁空间西塔）不在这次修改里，由随后的 c480047 单独接入。
 - 回归：`node scripts/test-fillable-content.cjs <app>`，以及 `test-task95-suit-choice`、`test-training-daily-rewards`、`test-forgotten-essence`。
 
 ## SPT 属性与专属机制切换（2026-11-02，已发布）

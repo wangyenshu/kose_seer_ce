@@ -128,7 +128,6 @@
   - 圣诞老人"圣诞快乐"（地图 461，`NpcClass_90002`）。
   - 岚岚的稚趣初萌／旧径重溯／心游万仞（地图 108 区域 10–12，`NpcClass_90001`）。
 - 地图 64 超能NoNo开采气井（领取类型 2056、2057）：客户端写明每天合计 5 次，但开出的矿石种类和数量由回包决定，客户端没有写。
-- 任务 7：客户端要求旧新手任务 4 已完成，现有账号无法接取；参考客户端与当前客户端对奖励的描述不一致（见 README"火山图17的旧任务7"）。
 - 已下线的航行任务，见下节。
 
 ### 已下线的航行任务
@@ -175,19 +174,49 @@ seer-revival 已改用 `674f0f1`。本仓库的 `client/asset-cache.cjs` 仍固�
 
 `MapProcess_103.clickHandler`（领取类型 1003，10000 经验）、`WeeklyGif`（100，每周 2000 经验）、`GetNDP`（1002，每周扭蛋牌）在当前 `NieoCore.swf` 中没有任何调用入口，地图配置也没有引用，因此不处理。
 
-### 本服自定规则（未并入，另附补丁）
+## 并入的"地图体验完整化"候选（2026-12）
 
-下列代码和配置已在仓库中，但数量、周期或等级是本服自定的，文件注释写明不是原版数据：
+`docs/CHANGELOG.md`"地图体验完整化（2026-10-25，开发验证）"一节记录的候选当时没有合并：线上快照里有它的服务端文件和部分模块，但 `NieoCore.swf` 和服务端的加载与配置都没有。现在用 `scripts/integrate-world-experience.cjs` 把它应用到当前基线。这个脚本由该候选的 `build-world-experience.cjs` 改来，差异处都标了 `current baseline:`：
 
-- 地图 334、339 的每日礼物（领取类型 20、21、22、24、25、2059、2060）：`Game/Item/MapDayGifts.js`、`map-day-gifts.json`。
-- 地图 35 的赫星精灵胶囊领取（1502）：`Game/Item/HelkaCapsule.js`，每号永久一次、每次 2 个。
-- 闭锁空间 306、307 的西塔（计数 200014 与挑战）：`Game/Battle/ClosedSpaceXita.js`，59 号 18 级，306 每号一次。
+- 不再需要原参考核心：新增的 80 个类先放一个空的 ABC 外壳，再由 FFDec 编译源码替换。
+- 当前核心里 `MouseController`、`MapProcess_34`、`TaskIconManager` 已与候选源码一致，不重编；`MapProcess_10`、`MapProcess_102` 在候选之后改过，合并后的源码放在 `compat/client-patches/world-experience-current/`（10 号图补回任务 532 的蘑菇初始化；102 号图贾斯汀增加"初级编队训练"选项，保留现有的精灵学院与训练师之门）；`DarkPortalModel` 用候选源码：加入第十一门三项研习的说明，挑战有说明的暗黑门首领前先弹出说明并确认。
+- 作战宝典（`monsterBook.swf`、`petCollection.swf`）已被 `build-classic-cleanup.cjs` 移除，相应步骤跳过。当前 `PetFightDLL.swf` 的逃跑确认已有更新的实现（另带战斗结果检查），这一步也跳过。
+- 服务端已有的部分（任务 95、134、地图家具、厄斯、这次补全的任务奖励）不重复修改；`SeaVortexActivity.js` 保留之后加的保底规则。
+- `GroupFightDLL.swf` 和王者之塔、小队训练、任务 94 等 10 个模块在基线中已经是候选的构建结果。脚本会重新编译它们，字节因编译器版本略有不同，但反编译脚本和其余标签与现有文件一致，所以提交中保留现有文件，只更换 `NieoCore.swf`。
 
-它们没有并入本次修改。需要时可单独应用 `kose_seer_ce-optional-house-rules.patch`，该补丁只做接线，不改这些规则：`ExperienceReceiverHandlers.js` 接入 1502、200014 和上述每日礼物类型，`BattleManager.js` 末尾调用 `ClosedSpaceXita.Install`，写法与 `scripts/build-world-experience.cjs` 相同。应用后 `scripts/test-helka-capsule.cjs`、`test-map-day-gifts.cjs`、`test-closed-space-xita.cjs` 通过。
+客户端用 FFDec 24.1.1 编译。运行方式：
 
-### 已存在但未加载的其他处理器
+```sh
+node scripts/integrate-world-experience.cjs --baseline <deploy/baseline 的副本，另含 client/assets/dll/NieoCore.swf> \
+  --out <新目录> --java java --ffdec ffdec.jar --resources <按 compat/client-patches/map-story/resources.json 收集的文件>
+```
 
-好友与黑名单、邮件、矿石出售（2602）、装备转换（2901）、小队训练、王者之塔、深海漩涡、闭锁空间宝箱、任务 7 等处理器文件在 `dist` 中，但没有加载。它们属于 README"地图体验完整化（开发验证）"分支，依赖该分支对其他文件和客户端的修改，或是功能开关，不在本次范围。
+并入后可用的内容（来源与"原版／项目补全"的区分见 CHANGELOG 那一节）：
+
+| 内容 | 入口 | 说明 |
+| --- | --- | --- |
+| 王者之塔（2482–2484，称号 3404） | 地图 465 守卫 → 10038 | 前 20 层按同期资料，后 10 层为本服综合复习关 |
+| 深海漩涡救援（任务 1247，9067） | 684、687 | 救援精灵权重为项目设定 |
+| 小队训练（任务 131；7501–7508、7901–7906，战斗 7511–7587） | 102 贾斯汀 → 336、337、343 | 原生组队战斗；单人时只能走到组队界面 |
+| 任务 7 防寒套装 | 船长室密码箱 → 地图 12、17 采集 → 茜茜交付 → 动力室兑换 | 前置改为 85–88；船长室颜色线索与密码箱为项目补写；防寒材料 `400052` 是本服的物品映射 |
+| 任务 28、94 | 博士、茜茜 | 前置同样改为 85–88 |
+| 任务 33 海盗营救 | 地图 50 | 三个守卫可任意顺序挑战，之后是佐格与救援影片；守卫种族为项目补全，见 `pirate_rescue.json` |
+| 闭锁空间宝箱（2106） | 304、309 | 每号每间一次、各 3 个高级胶囊为项目设定 |
+| 暗黑第十一门"破防研习" | 110 → 5111 | 项目设计，继承三个现有首领的规则 |
+| 矿石出售（2602）、装备转换（2901） | 动力室 | 售价取现行物品配置；转换配方在 `material-sources.json` 的 `clothExchanges` |
+| 同图多人互相可见 | — | 登录时向同图玩家广播入场 |
+| 地图 334、339 每日礼物，地图 35 赫星胶囊，306/307 西塔 | — | 本服自定的数量与周期，见各文件注释 |
+
+任务 7、28、94 与训练营每日任务 401–407 原本要求旧新手任务 4（现有账号都无法完成），现在客户端任务表把前置改为 85、86、87、88 中任意一个完成。
+
+## 好友、邮件、放弃任务与稀有精灵挑战（2026-12）
+
+这些处理器在 `dist` 中但没有加载；客户端本来就会发送这些命令：
+
+- 好友（2151–2153）与黑名单（2154、2155）：申请和答复通过 INFORM（8001）推送给对方，格式与客户端 `InformInfo` 一致；对方不在线时，申请在其下次读取关系列表（2150）后补发。黑名单回包带对方米米号，客户端据此更新列表。加入黑名单会解除好友关系并拒收对方的新申请。原 `FriendListHandler`、`BlackListHandler` 注册在 2158、2159，但客户端的这两个命令是"邀请前往"（`REQUEST_OUT`、`REQUEST_ANSWER`），所以不加载。
+- 邮件（2753–2756）：新的 `MailNativeHandlers.js` 按客户端 `MailManager` 的格式读取、标记、删除，请求带邮件号列表；带未领取附件的邮件不删除。服务端没有发信（2752）与系统邮件来源，原版收费标准不明，没有补。
+- 放弃任务（2205）：任务 7 用候选的处理；其他普通任务清除任务记录与缓存，客户端随后显示为未接受。日常任务仍走 2232。
+- 稀有精灵挑战（2421，由客户端 `FightInviteManager` 发送）：加载已有的 `FightSpecialPetHandler`。
 
 ## 验证
 
@@ -198,6 +227,11 @@ node scripts/test-task95-suit-choice.cjs /tmp/app     # 任务 95 两种选择�
 node scripts/test-training-daily-rewards.cjs /tmp/app # 任务 405 每日奖励
 node scripts/test-forgotten-essence.cjs /tmp/app      # 任务 134
 node scripts/test-map-fitment-router.cjs /tmp/app     # 10004 领取龙之骨、重复领取、重登后 10007 仓库列表
+node scripts/test-relations-mail.cjs /tmp/app         # 好友申请／答复／黑名单的 INFORM 推送、离线补发、邮件、放弃任务
+node scripts/test-king-tower.cjs /tmp/app             # 王者之塔
+node scripts/test-world-experience.cjs /tmp/app <integrate 的输出目录>   # 深海漩涡、海盗营救、任务 7、闭锁空间等 23 项
+node scripts/test-training-party.cjs /tmp/app && node scripts/test-native-training-runtime.cjs /tmp/app && node scripts/test-training-task131.cjs /tmp/app
+node scripts/test-native-ore-sale.cjs /tmp/app && node scripts/test-native-cloth-exchange.cjs /tmp/app
 python3 scripts/test-throw-props.py <Reseer>/gameres/root   # taskIcon.swf 与构建结果一致，每个投掷道具都有飞行图形
 ```
 
