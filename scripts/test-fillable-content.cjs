@@ -21,6 +21,7 @@ const { PlayerInstance } = load('GameServer/Game/Player/PlayerInstance');
 const { ItemManager } = load('GameServer/Game/Item/ItemManager');
 const { TaskManager } = load('GameServer/Game/Task/TaskManager');
 const { GachaManager } = load('GameServer/Game/Gacha/GachaManager');
+const { PetManager } = load('GameServer/Game/Pet/PetManager');
 const { GameEventBus } = load('GameServer/Game/Event/GameEventBus');
 const { CompleteTaskHandler } = load('GameServer/Server/Packet/Recv/Task/CompleteTaskHandler');
 const { createDefaultPlayerInfo } = load('shared/models/PlayerModel');
@@ -38,13 +39,13 @@ const QUESTS = [
   { id: 84, param: 1, coins: 2000, exp: 2000, gain: [] },
   { id: 89, param: 1, coins: 1000, exp: 500, gain: [], stages: 3, tower: true },
   { id: 98, param: 1, coins: 1000, exp: 2000, gain: [], stages: 6 },
-  { id: 133, param: 1, coins: 2000, exp: 2000, gain: [] },
+  { id: 133, param: 1, coins: 2000, exp: 2000, gain: [], pet: [381, 1] },
   { id: 300, param: 0, coins: 0, exp: 0, gain: [[400150, 1]] },
 ];
 
 async function fixture(taskId, { stages = 0, items = [], mapID = 1, tower = false } = {}) {
   const id = ++uid, now = Math.floor(Date.now() / 1000);
-  await db.Execute('INSERT INTO players VALUES (?,100,7,123)', [id]);
+  await db.Execute('INSERT INTO players VALUES (?,100,7,123,0,0)', [id]);
   const tasks = { [taskId]: { taskId, status: TaskStatus.ACCEPTED, acceptTime: now, completeTime: 0 } };
   const buffers = stages ? { [taskId]: { xinBytes: Array.from({ length: stages }, (_, i) => (i < stages - 1 ? 1 : 0)) } } : {};
   await db.Execute('INSERT INTO player_tasks VALUES (?,?,?)', [id, JSON.stringify(tasks), JSON.stringify(buffers)]);
@@ -56,6 +57,7 @@ async function fixture(taskId, { stages = 0, items = [], mapID = 1, tower = fals
   if (tower) player.Data.maxFreshStage = 10;
   player._session = { Socket: { destroyed: false }, Player: player };
   player.ItemManager = new ItemManager(player); await player.ItemManager.Initialize();
+  player.PetManager = new PetManager(player); await player.PetManager.Initialize();
   player.ItemManager.ItemData.ItemList = items.map(([itemId, count]) => ({ itemId, count, expireTime: 0x057E40 }));
   await helper.SaveItemData(player.ItemManager.ItemData, true);
   const [row] = await db.Query('SELECT owner_id,task_list,task_buffers FROM player_tasks WHERE owner_id=?', [id]);
@@ -81,10 +83,12 @@ const count = (items, itemId) => items.find(item => item.itemId === itemId)?.cou
 (async () => {
   ConfigLoader.Instance._configDir = path.join(app, 'config'); ConfigLoader.Instance.Reload();
   Config.Config.database = { type: 'sqlite', path: path.join(tmp, 'fill.sqlite') }; Config.Game.clientProtocol = 'xin-20261013';
-  for (const key of [ConfigKeys.ITEM_CONFIG, ConfigKeys.GACHA_REWARDS])
-    ConfigRegistry.Instance.Register(key, ConfigPaths[key], key === ConfigKeys.ITEM_CONFIG ? ConfigType.XML : ConfigType.JSON);
+  const { ConfigTypes } = load('shared/config/ConfigDefinitions');
+  for (const key of [ConfigKeys.ITEM_CONFIG, ConfigKeys.PET_CONFIG, ConfigKeys.SKILL_CONFIG, ConfigKeys.GACHA_REWARDS])
+    ConfigRegistry.Instance.Register(key, ConfigPaths[key], ConfigTypes[key]);
   await ConfigRegistry.Instance.Initialize(); await db.Initialize();
-  await db.Execute('CREATE TABLE players(user_id INTEGER PRIMARY KEY,coins INTEGER NOT NULL,gold INTEGER NOT NULL,allocatable_exp INTEGER NOT NULL)');
+  await db.Execute('CREATE TABLE players(user_id INTEGER PRIMARY KEY,coins INTEGER NOT NULL,gold INTEGER NOT NULL,allocatable_exp INTEGER NOT NULL,pet_all_num INTEGER NOT NULL,pet_max_lev INTEGER NOT NULL)');
+  await db.Execute(new (load('DataBase/migrations/scripts/012_fix_all_tables').Migration012FixAllTables)().upSQLite().find(sql => sql.startsWith('CREATE TABLE IF NOT EXISTS player_pets')));
   await db.Execute("CREATE TABLE player_tasks(owner_id INTEGER PRIMARY KEY,task_list TEXT NOT NULL DEFAULT '{}',task_buffers TEXT NOT NULL DEFAULT '{}')");
   for (const sql of new (load('DataBase/migrations/scripts/006_create_items').Migration006CreateItems)().upSQLite()) await db.Execute(sql);
   const { GameConfig } = load('shared/config/game/GameConfig');
@@ -119,6 +123,10 @@ const count = (items, itemId) => items.find(item => item.itemId === itemId)?.cou
     assert.equal(after.status, TaskStatus.COMPLETED);
     assert.deepEqual(after.wallet, { coins: 100 + quest.coins, gold: 7, allocatable_exp: 123 + quest.exp }, `quest ${quest.id} wallet`);
     for (const [itemId, n] of quest.gain) assert.equal(count(after.items, itemId), n, `quest ${quest.id} item ${itemId}`);
+    if (quest.pet) {
+      const [row] = await db.Query('SELECT pet_list FROM player_pets WHERE owner_id=?', [player.Uid]);
+      assert.ok(JSON.parse(row.pet_list).some(pet => pet.petId === quest.pet[0] && pet.level === quest.pet[1]), `quest ${quest.id} pet`);
+    }
     console.log(`quest ${quest.id}: +${quest.coins} 赛尔豆, +${quest.exp} 积累经验${quest.gain.map(([i, n]) => `, ${i}×${n}`).join('')}`);
   }
   // 谱尼的精元 has Max 1: a player who already holds one is refused and nothing changes.
@@ -127,6 +135,16 @@ const count = (items, itemId) => items.find(item => item.itemId === itemId)?.cou
   assert.notEqual((await complete(holder, 300, 0)).result, 0);
   assert.deepEqual(await state(holder, 300), before);
   console.log('quest 300: refused when the essence (Max 1) is already held');
+  // 463 斯诺星的米鲁: the client accepts and completes it with the normal task commands (MapProcess_51).
+  const milu = await fixture(25, { mapID: 51 });
+  await db.Execute("UPDATE player_tasks SET task_list='{}' WHERE owner_id=?", [milu.Uid]);
+  milu.TaskManager.TaskData = TaskData.FromRow((await db.Query('SELECT owner_id,task_list,task_buffers FROM player_tasks WHERE owner_id=?', [milu.Uid]))[0]);
+  await milu.TaskManager.AcceptTask(463);
+  assert.equal((await complete(milu, 463, 0)).result, 0, '463 must complete');
+  const [miluPets] = await db.Query('SELECT pet_list FROM player_pets WHERE owner_id=?', [milu.Uid]);
+  assert.ok(JSON.parse(miluPets.pet_list).some(pet => pet.petId === 161), '463 gives 米鲁');
+  assert.notEqual((await complete(milu, 463, 0)).result, 0, '463 is one-time');
+  console.log('quest 463: accepted and completed with the normal commands, gives 米鲁 (161)');
 
   // 3. Training device on map 100 (TALK_CATE 26): 3000 积累经验 once per Beijing day, 103303 on a repeat.
   for (const sql of new (load('DataBase/migrations/scripts/021_create_receiver_claims').Migration021CreateReceiverClaims)().upSQLite()) await db.Execute(sql);
@@ -163,6 +181,41 @@ const count = (items, itemId) => items.find(item => item.itemId === itemId)?.cou
   const encounter = GetStoryEncounter(visitor, 329, 0);
   assert.equal(encounter?.petId, 287); assert.equal(encounter.level, 29);
   console.log('map 329: 厄斯 (287) Lv29 encounter found');
+  for (const [mapID, region, petId, level, capture] of [[315,0,128,16,true],[404,0,454,20,true],[111,0,143,15,true],[342,0,414,31,true],
+      [9,0,125,100,false],[102,0,124,100,false],[107,0,432,100,false],[107,1,432,100,false],[107,2,432,100,false]]) {
+    const row = GetStoryEncounter({ ...visitor, Data: { ...visitor.Data, mapID } }, mapID, region);
+    assert.deepEqual([row?.petId, row?.level, row?.capture], [petId, level, capture], `encounter ${mapID}/${region}`);
+  }
+  console.log('kept encounters: 波古, 霹雳兽, 卡塔, 乌鲁, 萨格罗斯, 英卡洛斯, 杰西卡×3');
+
+  // 6. 奇塔 on map 305: one capture per account; 200013 reports it.
+  const { BattleManager } = load('GameServer/Game/Battle/BattleManager');
+  const qitaPlayer = await fixture(25, { mapID: 305 });
+  const { TalkCountHandler } = load('GameServer/Server/Packet/Recv/NoNo/ExperienceReceiverHandlers');
+  const type200013 = Buffer.alloc(4); type200013.writeUInt32BE(200013);
+  const talkCount = async () => { await new TalkCountHandler().Handle(qitaPlayer.Session, {}, type200013); return qitaPlayer.packets.at(-1).body.readUInt32BE(0); };
+  assert.equal(await talkCount(), 0);
+  const created = [];
+  const manager = Object.create(BattleManager.prototype);
+  Object.assign(manager, { Player: qitaPlayer, _battleEpoch: 1, _currentBattle: null,
+    _initService: { CreatePVEBattle: async (pet, level) => { created.push([pet, level]); return null; } } });
+  await manager.ChallengeBoss(305, 0);
+  assert.deepEqual(created, [[102, 19]], '305 starts 奇塔 Lv19');
+  await db.Execute("INSERT INTO receiver_claims (owner_id, reward_key, period_start, claimed_at, amount) VALUES (?, 'closed-space:305:qita', 0, 1, 1)", [qitaPlayer.Uid]);
+  assert.equal(await talkCount(), 1);
+  await manager.ChallengeBoss(305, 0);
+  assert.equal(created.length, 1, 'no second 奇塔 fight after a capture');
+  console.log('map 305: 奇塔 Lv19, count 200013 turns to 1 after the capture');
+
+  // 7. Map 60 (塔克星 second entrance) uses the 哈莫雷特 configuration of map 57.
+  const bosses = [];
+  const hamo = Object.create(BattleManager.prototype);
+  Object.assign(hamo, { Player: Object.assign(Object.create(qitaPlayer), { Data: { ...qitaPlayer.Data, mapID: 60 },
+      ChallengeProgressManager: { HasDefeatedSPTBoss: () => true }, PetManager: { GetPetsInBag: () => [{ hp: 1 }] } }),
+    _battleEpoch: 1, _currentBattle: null, _initService: { CreateBossBattle: async (mapId, param2) => { bosses.push([mapId, param2]); return null; } } });
+  await hamo.ChallengeBoss(60, 0);
+  assert.deepEqual(bosses, [[57, 0]]);
+  console.log('map 60: 哈莫雷特 uses the map 57 boss configuration');
   console.log('fillable content checks passed');
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
   for (const p of players) {

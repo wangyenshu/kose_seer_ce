@@ -134,5 +134,86 @@
     "activity": true,
     "capture": true,
     "source": "MapProcess_329.onFightBossHandler 的原生厄斯遭遇；官方客户端三次历史战斗画面均为29级：https://www.bilibili.com/video/BV1jy4y1R7Zo/?t=80 、https://www.bilibili.com/video/BV17e411R7Sk/?t=80 、https://www.bilibili.com/video/BV1Qg411E7Le/?t=100 。未证明其他等级不存在；沿用本服普通捕捉规则，不改现有Boss配置或捕捉概率。"
+  },
+  {
+    "mapId": 315,
+    "region": 0,
+    "petId": 128,
+    "level": 16,
+    "activity": true,
+    "capture": true,
+    "source": "波古：MapProcess_315 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。"
+  },
+  {
+    "mapId": 404,
+    "region": 0,
+    "petId": 454,
+    "level": 20,
+    "activity": true,
+    "capture": true,
+    "source": "霹雳兽：MapProcess_404 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。"
+  },
+  {
+    "mapId": 111,
+    "region": 0,
+    "petId": 143,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "source": "卡塔：MapProcess_111 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。"
+  },
+  {
+    "mapId": 342,
+    "region": 0,
+    "petId": 414,
+    "level": 31,
+    "activity": true,
+    "capture": true,
+    "source": "乌鲁（客户端写作“乌普”）：MapProcess_342 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。"
+  },
+  {
+    "mapId": 9,
+    "region": 0,
+    "petId": 125,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "source": "萨格罗斯：NpcClass_100（迪恩） 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励。"
+  },
+  {
+    "mapId": 102,
+    "region": 0,
+    "petId": 124,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "source": "英卡洛斯（客户端写作“光之惩戒”）：MapProcess_102 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励。"
+  },
+  {
+    "mapId": 107,
+    "region": 0,
+    "petId": 432,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "source": "杰西卡·速杀之力：NpcClass_6（肖恩） 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励，杰西卡的特殊条件未实现。"
+  },
+  {
+    "mapId": 107,
+    "region": 1,
+    "petId": 432,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "source": "杰西卡·相持之命：NpcClass_6（肖恩） 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励，杰西卡的特殊条件未实现。"
+  },
+  {
+    "mapId": 107,
+    "region": 2,
+    "petId": 432,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "source": "杰西卡·宿命之战：NpcClass_6（肖恩） 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励，杰西卡的特殊条件未实现。"
   }
 ]

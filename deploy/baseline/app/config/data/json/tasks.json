@@ -522,6 +522,14 @@
             "type": 3,
             "value": 2000
           }
+        ],
+        "pets": [
+          {
+            "petId": 381,
+            "level": 1,
+            "dv": 0,
+            "nature": 0
+          }
         ]
       }
     },
@@ -659,7 +667,7 @@
     },
     "463": {
       "name": "斯诺星的米鲁",
-      "type": "daily",
+      "type": "normal",
       "rewards": {
         "special": [
           {

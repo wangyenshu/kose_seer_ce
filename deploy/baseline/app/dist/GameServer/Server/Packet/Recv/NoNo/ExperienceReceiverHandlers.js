@@ -68,6 +68,8 @@ let TalkCountHandler = class TalkCountHandler {
                 count = await new GachaTicket_1.GachaTicket(player).Count();
             else if (type === TrainingDevice_1.TYPE)
                 count = await (0, TrainingDevice_1.Count)(player);
+            else if (type === 200013)
+                count = await require("../../../../Game/Battle/ClosedSpaceQita").Count(player);
             else
                 count = await new Mining_1.Mining(player).Count(type);
             await player.SendPacket(new PacketReceiverCount(count));

@@ -37,9 +37,9 @@ app/config/data/json/shiny_configs.json	4271d7ca1b0dea344e93ec2ab07ab93d9d4e4ad7
 app/config/data/json/shop.json	487217089fc319730f64efd565d1c63a92bb9dd3c8760df223b10c15d73322fe	640	root:kose-seer
 app/config/data/json/skill_effects_v2.json	cf771eca352731ab1dd3f7454b1ff1b00096b99834432117722b887aa5fd65fc	640	root:kose-seer
 app/config/data/json/special-evolutions.json	7bab4abf7527daf14a99f34f913fc9e779bd469725b68ec044ea9a18d54aef22	640	root:kose-seer
-app/config/data/json/story_encounters.json	04a72fc278638754f072b18a84bd18daaf2826aff95fcf274130cd0c9ead504f	640	root:kose-seer
+app/config/data/json/story_encounters.json	caa28783c0fa71d1b3c1d6088e481833676b22498036c124aac886ca14158c23	640	root:kose-seer
 app/config/data/json/super_nono_coins.json	266ac121d07e13413af6781cc8a90cf8f6e7ece2558ab274322596699e993da3	640	root:kose-seer
-app/config/data/json/tasks.json	761de840a718ed7785ab2e64bfa897728445aa6bce253545d932961487475e66	640	root:kose-seer
+app/config/data/json/tasks.json	2403c2406e014ff6d64b0ea4ac7cc7fc8033c833e49c9bb8bde4d774f82d91b5	640	root:kose-seer
 app/config/data/json/unique-items.json	618b6fb5b08d395cad99d54469101b69114257e829fd26f729ff1e7e13547066	640	root:kose-seer
 app/config/data/json/universe.json	8bee892efeacaba8347a56fe5f3f63964e9d2c04277233a3bdfaa1d44b05611c	640	root:kose-seer
 app/config/data/xml/items.xml	d2fe04372acf2cab4de264d90a720cf19d213c48f15e5496a1b70c4a2fbc1976	640	root:kose-seer
@@ -497,7 +497,7 @@ app/dist/GameServer/Game/Battle/BattleEscapeSystem.js.map	999860a0139a88279195ea
 app/dist/GameServer/Game/Battle/BattleExperience.js	3c804e266ee40f5d863f599ec3374c36f973d44c4f561dcb955c2c98d60f1bf3	640	root:kose-seer
 app/dist/GameServer/Game/Battle/BattleManager.d.ts	1f38d4137f28ad7cd62fafbdaff52338b09f6140280eacde3140d9e36a598fd7	640	root:kose-seer
 app/dist/GameServer/Game/Battle/BattleManager.d.ts.map	d5fd8a1c5418300d24ecbd720be171d0b84c1115da9706242d3c85b1076a5b40	640	root:kose-seer
-app/dist/GameServer/Game/Battle/BattleManager.js	51d9694214f244ed447562c6c0455575a85166162dc7acc81b3331d29cd4c363	640	root:kose-seer
+app/dist/GameServer/Game/Battle/BattleManager.js	20ba692432d16f3c99730774f192cd11c0b708450e55aef4348f328f6ca84e2d	640	root:kose-seer
 app/dist/GameServer/Game/Battle/BattleManager.js.map	aa85e8898af2d1562a94804462324e33308b478966a401f65fe15dbe4a934ba8	640	root:kose-seer
 app/dist/GameServer/Game/Battle/BattlePetProxy.d.ts	97304b69bad249daeb36727a25b675cd6ff42a94a8c8d6936360bb54087e5830	640	root:kose-seer
 app/dist/GameServer/Game/Battle/BattlePetProxy.d.ts.map	33ad16d8ee39f4dcf947b0764191acf6303e2277030bb4e55e9c9d43084f4446	640	root:kose-seer
@@ -896,6 +896,7 @@ app/dist/GameServer/Game/Battle/index.d.ts	81055f23c768ec69782010c48c2fa343e5c4b
 app/dist/GameServer/Game/Battle/index.d.ts.map	1d3454a867faab330bbdd879c743aa02e7118e2f79d11c2d14c393448d654539	640	root:kose-seer
 app/dist/GameServer/Game/Battle/index.js	08d8ffc780acab2dec55fc854af3ad560f7b3d4ee05545924de9156a5e196584	640	root:kose-seer
 app/dist/GameServer/Game/Battle/index.js.map	fa3d906e15dd6a70a3fdf7ba7e67aae4a8d20b64e8256d58b2843f02ac68622f	640	root:kose-seer
+app/dist/GameServer/Game/Battle/ClosedSpaceQita.js	b4922dd8a8a1a5a62ad7bd9fb028458c776eda2e5b9e4005cd831f34f6070395	640	root:kose-seer
 app/dist/GameServer/Game/Battle/services/AcquisitionRewards.js	b970eb806abc6fe26571fb68dedadc0fad368f1d0f20ba4772a1c54479ec4070	640	root:kose-seer
 app/dist/GameServer/Game/Battle/services/BattleInitService.d.ts	287a5b00154a8b94093f814c3c9d6f263e917b1a5dd50d886c8ed5dd7af1bec2	640	root:kose-seer
 app/dist/GameServer/Game/Battle/services/BattleInitService.d.ts.map	9e2bce70b1feaf85c160faebd8d0f9c6671826d4443457adcdd061c355189910	640	root:kose-seer
@@ -1443,7 +1444,7 @@ app/dist/GameServer/Server/Packet/Recv/Map/index.d.ts	5aa7d434de6427d48edafcc549
 app/dist/GameServer/Server/Packet/Recv/Map/index.d.ts.map	669d29b47aa0aef526d11843f67eefeca0a9b2866002971aa69639e914a42708	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Map/index.js	ae002c29bd2ca596ed819f56cfbcc2be4a8bbe0ab6bccad7fc1eac4b6aa91ffd	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Map/index.js.map	6281ac48c0e4f4cf42e149b5910530cf05ddcf84ba89053c72706937c9110ab2	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/NoNo/ExperienceReceiverHandlers.js	ced0137d5f9d4de27bcc2d296c97abed61113cc12f89f49df8dc8cf17be145be	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/NoNo/ExperienceReceiverHandlers.js	0e368e6e346020cd36de4434c26c8ec7b18a38401651c207da5e415739f82fb1	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/NoNo/ExperienceReceiverHandlers.js.map	2db16568544ce7c7a03f394b9ce14f6423b888a5e9a64f75590e9df6530bcc6a	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/NoNo/GetDiamondHandler.d.ts	f1a72dad7e5f50e66164842608b091422e8a3723f00b7c6885bb1d06acd62894	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/NoNo/GetDiamondHandler.d.ts.map	49896bf6482cf608ddca33426b0b95bee9e974c7cbc31f08c3411e5c0214c2f1	640	root:kose-seer

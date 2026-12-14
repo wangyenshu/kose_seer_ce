@@ -813,6 +813,9 @@ class BattleManager extends BaseManager_1.BaseManager {
         await this.Player.SendPacket({getCmdId: () => 64006, getResult: () => 0, serialize: () => body});
     }
     async ChallengeBoss(mapId, param2) {
+        // 塔克星第二入口（地图 60，MapProcess_60 挑战"哈莫雷特"）沿用地图 57 已有的哈莫雷特配置。
+        if (mapId === 60 && param2 === 0)
+            mapId = 57;
         try {
             if ([9781,9776,9792,9777,9782,9783,9789,9786,9773,9787,9774,9793,9779,9788,9784,9732,9790,9775,9791,9785,9794,9778,9780].includes(mapId)) {
                 const target = BossAbility_1.BossAbilityConfig.Instance.GetBossConfigByMapAndParam(mapId, param2);
@@ -1842,4 +1845,5 @@ class BattleManager extends BaseManager_1.BaseManager {
     }
 }
 exports.BattleManager = BattleManager;
+require("./ClosedSpaceQita").Install(BattleManager);
 //# sourceMappingURL=BattleManager.js.map
