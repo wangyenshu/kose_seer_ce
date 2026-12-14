@@ -4,6 +4,7 @@ exports.MapActionManager = void 0;
 const BaseManager_1 = require("../Base/BaseManager");
 const utils_1 = require("../../../shared/utils");
 const OnlineTracker_1 = require("../Player/OnlineTracker");
+const { IsInKingTower } = require("./KingTower");
 const PacketMapOgreList_1 = require("../../Server/Packet/Send/Map/PacketMapOgreList");
 const PeopleWalkRspProto_1 = require("../../../shared/proto/packets/rsp/map/PeopleWalkRspProto");
 const DanceActionRspProto_1 = require("../../../shared/proto/packets/rsp/map/DanceActionRspProto");
@@ -25,6 +26,10 @@ class MapActionManager extends BaseManager_1.BaseManager {
         this._onlineTracker = OnlineTracker_1.OnlineTracker.Instance;
     }
     async HandlePeopleWalk(req) {
+        if (IsInKingTower(this.Player)) {
+            await this.Player.SendPacket(new PeopleWalkRspProto_1.PeopleWalkRspProto(req.walkType, this.UserID, req.x, req.y, req.amfData));
+            return;
+        }
         if (this.Player.Data.mapID >= 9700 && this.Player.Data.mapID <= 9794 && !require('../Universe/movement').accept(this.Player, req)) {
             const { PacketEmpty } = require('../../Server/Packet/Send/PacketEmpty');
             await this.Player.SendPacket(new PacketEmpty(2101).setResult(5001));

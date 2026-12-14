@@ -1,4 +1,5 @@
 'use strict';
+const { BattleActors } = require("./BattleActors");
 // Original move IDs, parameters and soul rules are archived beside this module.
 const data = require('./ChampionPetData.json');
 const arities = require('./ChampionEffectArguments.json');
@@ -47,7 +48,7 @@ class ChampionPetRuntime {
     }finally{release();}
   }
   static State(pet) { return pet.championState || (pet.championState = {}); }
-  static Foe(battle, pet) { return battle.player === pet ? battle.enemy : battle.player; }
+  static Foe(battle, pet) { return BattleActors.Foe(battle, pet); }
   static Soul(pet) { return this.Supported(id(pet)) && !pet.championSoulDisabled; }
   static BossBattle(battle) { return battle?.battleType === 'BOSS'; }
   static BossTarget(battle, pet) { return this.BossBattle(battle) && battle.enemy === pet; }
@@ -95,8 +96,8 @@ class ChampionPetRuntime {
     delete pet.championState;
   }
   static BeginTurn(battle) {
-    for (const side of ['player','enemy']) {
-      const pet = battle[side], foe = battle[side === 'player' ? 'enemy' : 'player'];
+    for (const side of BattleActors.Sides(battle)) {
+      const pet = battle[side], foe = BattleActors.Foe(battle, pet);
       this.RestoreState(battle, pet, side);
       const state = this.State(pet);
       if (state.startedTurn === battle.turn) continue;
@@ -111,7 +112,7 @@ class ChampionPetRuntime {
     }
   }
   static EndTurn(battle) {
-    for (const side of ['player','enemy']) {
+    for (const side of BattleActors.Sides(battle)) {
       const pet = battle[side], foe = this.Foe(battle, pet), state = this.State(pet);
       if (pet.hp <= 0 || !this.Soul(pet)) continue;
       if (id(pet) === 3022 && pet.hp * 2 < pet.maxHp) this.R.Heal(pet, Math.floor(pet.maxHp / 12));
@@ -163,7 +164,7 @@ class ChampionPetRuntime {
     return changed;
   }
   static Pending(battle, defender, percent, cap = 100) {
-    const side = defender === battle.player ? 'player' : 'enemy';
+    const side = BattleActors.Key(battle, defender);
     battle.championPending ||= {};
     const current = battle.championPending[side];
     battle.championPending[side] = {from:identity(defender), percent:Math.min(cap,(current?.percent || 0)+percent)};
@@ -333,8 +334,8 @@ class ChampionPetRuntime {
       const drain=R.Get(a,'chDrainOnUse');if(drain){const amount=Math.floor(d.maxHp/drain.divisor)*(a.hp<a.maxHp/drain.threshold?2:1);const before=d.hp;R.Lose(b,a,d,amount,s,'fixed','percent');R.Heal(a,before-d.hp);}
       if(state.consumeIgnoreDefense){delete R.States(a).chIgnoreDefense;delete state.consumeIgnoreDefense;}
     });
-    wrap('Pending',(base,b,pet,effect)=>{base(b,pet,effect);const side=pet===b.player?'player':'enemy';b.pendingEntry[side].fromIdentity=identity(pet);});
-    wrap('OnEntry',(base,b)=>{for(const side of ['player','enemy']){this.RestoreState(b,b[side],side);const pending=b.pendingEntry?.[side];if(pending&&pending.from===b[side]&&pending.fromIdentity!==identity(b[side]))pending.from=null;}return base(b);});
+    wrap('Pending',(base,b,pet,effect)=>{base(b,pet,effect);const side=BattleActors.Key(b,pet);b.pendingEntry[side].fromIdentity=identity(pet);});
+    wrap('OnEntry',(base,b)=>{for(const side of BattleActors.Sides(b)){this.RestoreState(b,b[side],side);const pending=b.pendingEntry?.[side];if(pending&&pending.from===b[side]&&pending.fromIdentity!==identity(b[side]))pending.from=null;}return base(b);});
     wrap('TurnEnd',(base,b)=>{base(b);this.EndTurn(b);});
   }
 }

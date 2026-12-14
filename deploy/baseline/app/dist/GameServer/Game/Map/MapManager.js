@@ -56,6 +56,7 @@ class MapManager extends BaseManager_1.BaseManager {
      * 澶勭悊杩涘叆鍦板浘
      */
     async HandleEnterMap(req) {
+        await require("../Battle/TrainingBattleRuntime").CancelFor(this.Player, 2);
         if (req.mapId >= 9700 && req.mapId <= 9794) {
             try {
                 if (!await require('../Universe/discovery').enter(this.Player, req)) throw new Error('Unknown universe map');
@@ -135,6 +136,7 @@ class MapManager extends BaseManager_1.BaseManager {
         utils_1.Logger.Info('[MapManager] ===== enter map done =====');
     }
     async HandleLeaveMap() {
+        await require("../Battle/TrainingBattleRuntime").CancelFor(this.Player, 2);
         this.Player.BattleManager.InvalidatePendingCapture();
         const mapId = this._onlineTracker.GetPlayerMap(this.UserID);
         utils_1.Logger.Info(`[MapManager] 鐜╁ ${this.UserID} 绂诲紑鍦板浘 ${mapId}`);
@@ -305,15 +307,12 @@ class MapManager extends BaseManager_1.BaseManager {
         userInfo.direction = playerData.direction || 0;
         userInfo.changeShape = playerData.changeShape || 0;
         // 绮剧伒淇℃伅 - 浠庢纭殑鐜╁绮剧伒鏁版嵁鑾峰彇
-        let defaultPet = null;
-        if (playerInstance?.PetManager) {
-            defaultPet = playerInstance.PetManager.GetDefaultPet();
-        }
-        userInfo.spiritTime = defaultPet?.catchTime || 0;
-        userInfo.spiritID = defaultPet?.petId || 0;
-        userInfo.petDV = defaultPet?.dvHp || 31;
-        userInfo.petSkin = defaultPet?.skinId || 0;
-        userInfo.petShiny = defaultPet?.shiny ?? 0;
+        const shownPet = playerInstance?.PetManager?.GetShownPet();
+        userInfo.spiritTime = shownPet?.catchTime || 0;
+        userInfo.spiritID = shownPet?.petId || 0;
+        userInfo.petDV = shownPet?.dvHp || 31;
+        userInfo.petSkin = shownPet?.skinId || 0;
+        userInfo.petShiny = shownPet?.shiny ?? 0;
         userInfo.fightFlag = playerData.fightFlag || 0;
         // 甯堝緬淇℃伅
         userInfo.teacherID = playerData.teacherID;

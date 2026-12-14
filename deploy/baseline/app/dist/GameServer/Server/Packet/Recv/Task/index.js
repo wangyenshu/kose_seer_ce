@@ -21,6 +21,7 @@ __exportStar(require("./GetTaskBufHandler"), exports);
 __exportStar(require("./AddTaskBufHandler"), exports);
 __exportStar(require("./AcceptDailyTaskHandler"), exports);
 __exportStar(require("./DeleteDailyTaskHandler"), exports);
+__exportStar(require("./Task7DeleteHandler"), exports);
 __exportStar(require("./CompleteDailyTaskHandler"), exports);
 __exportStar(require("./GetDailyTaskBufHandler"), exports);
 __exportStar(require("./AddDailyTaskBufHandler"), exports);

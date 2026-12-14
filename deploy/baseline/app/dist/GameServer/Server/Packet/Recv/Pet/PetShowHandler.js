@@ -19,8 +19,7 @@ let PetShowHandler = class PetShowHandler {
         if (!player)
             return;
         const req = PetShowReqProto_1.PetShowReqProto.fromBuffer(body);
-        // HandlePetShow accepts only petId (catchTime)
-        await player.PetManager.HandlePetShow(req.catchTime);
+        await player.PetManager.HandlePetShow(req.catchTime, req.flag);
     }
 };
 exports.PetShowHandler = PetShowHandler;

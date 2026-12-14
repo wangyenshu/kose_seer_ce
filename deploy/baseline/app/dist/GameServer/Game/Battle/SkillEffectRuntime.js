@@ -1,4 +1,5 @@
 "use strict";
+const { BattleActors } = require("./BattleActors");
 /**
  * 技能效果运行时
  * 按官方效果ID与参数（技能的 SideEffect / SideEffectArg）实现原子效果系统中缺失或不生效的经典效果。
@@ -244,7 +245,7 @@ class SkillEffectRuntime {
     static MarkAttempt(battle, pet) {
         this.CloseSegment(battle);
         battle._actor = pet;
-        const foe = pet === battle.player ? battle.enemy : battle.player;
+        const foe = BattleActors.Foe(battle, pet);
         const second = !!foe && this.States(foe)._attempted === battle.turn;
         Object.assign(this.States(pet), { _attempted: battle.turn, _first: !second, _hpAtAct: pet.hp });
         if (second)
@@ -259,9 +260,10 @@ class SkillEffectRuntime {
         const actor = battle._actor;
         if (actor?.hp > 0 && this.Get(actor, 'healBlock') && actor.hp > actor.effectStates._hpAtAct)
             actor.hp = actor.effectStates._hpAtAct;
-        for (const side of ['player', 'enemy']) {
-            const pet = battle[side], foe = battle[side === 'player' ? 'enemy' : 'player'];
+        for (const side of BattleActors.Sides(battle)) {
+            const pet = battle[side];
             const mirror = this.Get(pet, 'mirrorStages');
+            const foe = mirror ? battle[mirror.target] : undefined;
             if (!mirror || !foe)
                 continue;
             if (actor !== pet)
@@ -1058,14 +1060,14 @@ class SkillEffectRuntime {
                 break; // n回合内对手的属性技能无效
             case 13: // n回合吸取对方最大体力的1/8（草系无效，免疫寄生者无效）
                 if ((defender.type || 0) !== 1 && !require('./BossSpecialRules').BossSpecialRules.IsStatusImmune(defender, 3, skill.id))
-                    this.Put(defender, 'seeded', a[0] || 5, { by: attacker === battle.player ? 'player' : 'enemy' }, false);
+                    this.Put(defender, 'seeded', a[0] || 5, { by: BattleActors.Key(battle, attacker) }, false);
                 break;
             case 62: // n回合后若对方没有将自己击败，则对方死亡（完全免疫异常的目标无效）
                 if (!require('./BossSpecialRules').BossSpecialRules.IsRequiemImmune(defender))
-                    this.Put(attacker, 'requiem', (a[0] || 3) + 1, { target: defender === battle.player ? 'player' : 'enemy', skill: { id: skill.id, type: skill.type } }, false);
+                    this.Put(attacker, 'requiem', (a[0] || 3) + 1, { target: BattleActors.Key(battle, defender), skill: { id: skill.id, type: skill.type } }, false);
                 break;
             case 60:
-                this.Put(defender, 'dot', a[0] || 5, { damage: a[1] || 0, source: attacker === battle.player ? 'player' : 'enemy', skill: { id: skill.id, type: skill.type } }, false);
+                this.Put(defender, 'dot', a[0] || 5, { damage: a[1] || 0, source: BattleActors.Key(battle, attacker), skill: { id: skill.id, type: skill.type } }, false);
                 break;
             case 54:
                 this.Put(defender, 'outgoingDivisor', this.During(a[0] || 1, isFirst), { divisor: a[1] || 2 }, false);
@@ -1097,7 +1099,7 @@ class SkillEffectRuntime {
                 this.Put(attacker, 'hurtStatus', this.During(a[0] || 1, isFirst), { threshold: a[1] || 0, status: a[2] || 0 });
                 break; // 受到高于m的伤害则对手异常
             case 91:
-                this.Put(attacker, 'mirrorStages', this.During(a[0] || 1, isFirst), { foe: [...defender.battleLevels] });
+                this.Put(attacker, 'mirrorStages', this.During(a[0] || 1, isFirst), { foe: [...defender.battleLevels], target: BattleActors.Key(battle, defender) });
                 break; // 对手的能力变化同步到自身
             case 58:
                 this.Put(attacker, 'critAlways', this.Next(a[0] || 1));
@@ -1319,14 +1321,14 @@ class SkillEffectRuntime {
     }
     /** 记录给己方下一只出场精灵的效果 */
     static Pending(battle, pet, effect) {
-        const side = pet === battle.player ? 'player' : 'enemy';
+        const side = BattleActors.Key(battle, pet);
         battle.pendingEntry = battle.pendingEntry || {};
         battle.pendingEntry[side] = { ...(battle.pendingEntry[side] || {}), ...effect, from: pet };
     }
     /** 精灵上场：结算上一只留下的效果 */
     static OnEntry(battle) {
         this.Passive.OnTurnStart(battle);
-        for (const side of ['player', 'enemy']) {
+        for (const side of BattleActors.Sides(battle)) {
             const pending = battle.pendingEntry?.[side];
             const pet = battle[side];
             if (!pending || !pet || pet === pending.from || pet.hp <= 0)
@@ -1370,11 +1372,11 @@ class SkillEffectRuntime {
     // ==================== 回合结束 ====================
     static TurnEnd(battle) {
         this.CloseSegment(battle);
-        for (const side of ['player', 'enemy'])
+        for (const side of BattleActors.Sides(battle))
             this.LateControl(battle, battle[side]);
-        for (const side of ['player', 'enemy']) {
+        for (const side of BattleActors.Sides(battle)) {
             const pet = battle[side];
-            const foe = battle[side === 'player' ? 'enemy' : 'player'];
+            const foe = BattleActors.Foe(battle, pet);
             if (!pet?.effectStates)
                 continue;
             const dot = this.Get(pet, 'dot');
@@ -1410,7 +1412,7 @@ class SkillEffectRuntime {
                     this.Lose(battle, pet, target, target.hp, requiem.skill, 'ohko');
             }
         }
-        for (const side of ['player', 'enemy'])
+        for (const side of BattleActors.Sides(battle))
             this.Tick(battle[side]);
         this.Passive.TurnEnd(battle);
     }

@@ -8,6 +8,7 @@ const DataBase_1 = require("../../../DataBase");
 const utils_1 = require("../../../shared/utils");
 const PlayerManager_1 = require("../Player/PlayerManager");
 const OnlineTracker_1 = require("../Player/OnlineTracker");
+const { BroadcastService } = require("../Broadcast/BroadcastService");
 const proto_1 = require("../../../shared/proto");
 const crypto_1 = require("crypto");
 const SessionToken_1 = require("../../../shared/protocol/SessionToken");
@@ -301,7 +302,9 @@ class LoginManager {
             OnlineTracker_1.OnlineTracker.Instance.UpdatePlayerMap(userID, mapId, 0, x, y);
             // 构建并发送 2001 (ENTER_MAP)
             const userInfo = playerInstance.MapManager.buildUserInfo(userID, playerInstance.Data, x, y, playerInstance);
-            await playerInstance.SendPacket(new PacketEnterMap_1.PacketEnterMap(userInfo, 0, playerInstance.ClientProtocol));
+            const enterPacket = new PacketEnterMap_1.PacketEnterMap(userInfo, 0, playerInstance.ClientProtocol);
+            await playerInstance.SendPacket(enterPacket);
+            await BroadcastService.Instance.BroadcastToMap(mapId, enterPacket, userID);
             // 发送 2003 (LIST_MAP_PLAYER) - 包含同地图所有人
             await playerInstance.MapManager.sendMapPlayerList(mapId);
             // 发送 2004 (MAP_OGRE_LIST)

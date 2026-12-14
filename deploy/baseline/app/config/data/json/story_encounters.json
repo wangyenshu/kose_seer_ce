@@ -215,5 +215,132 @@
     "activity": true,
     "capture": false,
     "source": "杰西卡·宿命之战：NpcClass_6（肖恩） 发起挑战；等级沿用用户确认保留的 2026-12 补全值，原始等级未查到。无专属奖励，杰西卡的特殊条件未实现。"
+  },
+  {
+    "mapId": 687,
+    "region": 8,
+    "petId": 95,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "requiredCompletedTask": 1247,
+    "seaVortexPirateSlot": 1,
+    "source": "Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 7,
+    "petId": 95,
+    "level": 100,
+    "activity": true,
+    "capture": false,
+    "requiredCompletedTask": 1247,
+    "seaVortexPirateSlot": 2,
+    "source": "Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 10,
+    "petId": 1004,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 11,
+    "petId": 569,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 12,
+    "petId": 814,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 13,
+    "petId": 430,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 14,
+    "petId": 730,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 687,
+    "region": 15,
+    "petId": 74,
+    "level": 15,
+    "activity": true,
+    "capture": true,
+    "requiredCompletedTask": 1247,
+    "seaVortexRescue": true,
+    "source": "https://news.7k7k.com/content/20111126/105924.html; Historical calendar expiry is replaced by permanent availability. The guide's inconsistent percentages sum to 200; this project treats 70/40/30/25/20/10/5 only as relative weights, not official probabilities. Missing rescue levels use the existing map-activity level 15 convention. Pirate guards reuse the existing story pirate species 95 at level 100, not the SPT balance table. Existing encounter probabilities and Boss values stay unchanged."
+  },
+  {
+    "mapId": 50,
+    "region": 0,
+    "petId": 60,
+    "level": 35,
+    "taskId": 33,
+    "stage": 0,
+    "orderedProgress": false,
+    "source": "https://zhidao.baidu.com/question/121652559/answer/382433843.html; Restore the existing33 identity as a permanent seven-stage quest: three unordered guard victories, Zog victory, original escape movie, original rescue-switch movie, final turn-in. Sources confirm level35 mechanical/ground/ice guards but do not identify all guard species; use current-client铁达斯60/丁加鲁106/利兹117 as explicit project-authored lineups, not a claim about the original species. Zog uses current尼斯克96 at the documented level60. These are new task-specific encounters, never edits to existing SPT or world-ogre values. Conflicting community claims about losing to Zog and the unavailable hypnosis-ball branch are not asserted as implemented; victory advances this restored quest. The original ten-second warning is visual urgency, not an invented progress-destroying failure penalty; leaving/re-entering preserves all completed battles. A short project-authored turn-in connects the rescued cage to the existing original TaskClass_33 ending without inventing the mysterious figure's identity. The original rescue and escape movies are played, not replaced with fake completion. Three unique clothing pieces and the unique medal are guaranteed by final atomic task settlement; a previously granted or already owned unique item is not added twice."
+  },
+  {
+    "mapId": 50,
+    "region": 1,
+    "petId": 106,
+    "level": 35,
+    "taskId": 33,
+    "stage": 1,
+    "orderedProgress": false,
+    "source": "https://zhidao.baidu.com/question/121652559/answer/382433843.html; Restore the existing33 identity as a permanent seven-stage quest: three unordered guard victories, Zog victory, original escape movie, original rescue-switch movie, final turn-in. Sources confirm level35 mechanical/ground/ice guards but do not identify all guard species; use current-client铁达斯60/丁加鲁106/利兹117 as explicit project-authored lineups, not a claim about the original species. Zog uses current尼斯克96 at the documented level60. These are new task-specific encounters, never edits to existing SPT or world-ogre values. Conflicting community claims about losing to Zog and the unavailable hypnosis-ball branch are not asserted as implemented; victory advances this restored quest. The original ten-second warning is visual urgency, not an invented progress-destroying failure penalty; leaving/re-entering preserves all completed battles. A short project-authored turn-in connects the rescued cage to the existing original TaskClass_33 ending without inventing the mysterious figure's identity. The original rescue and escape movies are played, not replaced with fake completion. Three unique clothing pieces and the unique medal are guaranteed by final atomic task settlement; a previously granted or already owned unique item is not added twice."
+  },
+  {
+    "mapId": 50,
+    "region": 2,
+    "petId": 117,
+    "level": 35,
+    "taskId": 33,
+    "stage": 2,
+    "orderedProgress": false,
+    "source": "https://zhidao.baidu.com/question/121652559/answer/382433843.html; Restore the existing33 identity as a permanent seven-stage quest: three unordered guard victories, Zog victory, original escape movie, original rescue-switch movie, final turn-in. Sources confirm level35 mechanical/ground/ice guards but do not identify all guard species; use current-client铁达斯60/丁加鲁106/利兹117 as explicit project-authored lineups, not a claim about the original species. Zog uses current尼斯克96 at the documented level60. These are new task-specific encounters, never edits to existing SPT or world-ogre values. Conflicting community claims about losing to Zog and the unavailable hypnosis-ball branch are not asserted as implemented; victory advances this restored quest. The original ten-second warning is visual urgency, not an invented progress-destroying failure penalty; leaving/re-entering preserves all completed battles. A short project-authored turn-in connects the rescued cage to the existing original TaskClass_33 ending without inventing the mysterious figure's identity. The original rescue and escape movies are played, not replaced with fake completion. Three unique clothing pieces and the unique medal are guaranteed by final atomic task settlement; a previously granted or already owned unique item is not added twice."
+  },
+  {
+    "mapId": 50,
+    "region": 3,
+    "petId": 96,
+    "level": 60,
+    "taskId": 33,
+    "stage": 3,
+    "source": "https://zhidao.baidu.com/question/121652559/answer/382433843.html; Restore the existing33 identity as a permanent seven-stage quest: three unordered guard victories, Zog victory, original escape movie, original rescue-switch movie, final turn-in. Sources confirm level35 mechanical/ground/ice guards but do not identify all guard species; use current-client铁达斯60/丁加鲁106/利兹117 as explicit project-authored lineups, not a claim about the original species. Zog uses current尼斯克96 at the documented level60. These are new task-specific encounters, never edits to existing SPT or world-ogre values. Conflicting community claims about losing to Zog and the unavailable hypnosis-ball branch are not asserted as implemented; victory advances this restored quest. The original ten-second warning is visual urgency, not an invented progress-destroying failure penalty; leaving/re-entering preserves all completed battles. A short project-authored turn-in connects the rescued cage to the existing original TaskClass_33 ending without inventing the mysterious figure's identity. The original rescue and escape movies are played, not replaced with fake completion. Three unique clothing pieces and the unique medal are guaranteed by final atomic task settlement; a previously granted or already owned unique item is not added twice."
   }
 ]

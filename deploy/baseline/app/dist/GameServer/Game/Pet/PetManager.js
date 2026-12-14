@@ -83,6 +83,7 @@ function ApplyTrainingRoomEV(pet, fixedEv) {
 class PetManager extends BaseManager_1.BaseManager {
     /** 精灵数据*/
     PetData;
+    shownPetCatchTime = 0;
     constructor(player) {
         super(player);
     }
@@ -390,10 +391,14 @@ class PetManager extends BaseManager_1.BaseManager {
     /**
      * 处理展示精灵
      */
-    async HandlePetShow(catchTime) {
+    GetShownPet() {
+        return this.shownPetCatchTime ? this.PetData.GetPetByCatchTime(this.shownPetCatchTime) ?? null : null;
+    }
+    async HandlePetShow(catchTime, flag) {
         const pet = this.PetData.GetPetByCatchTime(catchTime);
-        if (pet) {
-            const packet = new Pet_1.PacketPetShow(this.UserID, pet.catchTime, pet.petId, 1, pet.dvHp, 0);
+        if (pet && (flag === 0 || flag === 1)) {
+            this.shownPetCatchTime = flag === 1 ? pet.catchTime : 0;
+            const packet = new Pet_1.PacketPetShow(this.UserID, pet.catchTime, pet.petId, flag, pet.dvHp, 0);
             await this.Player.SendPacket(packet);
             require('../Universe/movement').petShown(this.Player, pet);
             const mapId = this.Player.Data.mapID;
@@ -408,7 +413,7 @@ class PetManager extends BaseManager_1.BaseManager {
             }
         }
         else {
-            utils_1.Logger.Warn(`[PetManager] 展示精灵失败，精灵不存在: UserID=${this.UserID}, CatchTime=${catchTime}`);
+            utils_1.Logger.Warn(`[PetManager] 展示精灵失败，精灵不存在或标志无效: UserID=${this.UserID}, CatchTime=${catchTime}`);
             await this.Player.SendPacket(new PacketEmpty_1.PacketEmpty(CommandID_1.CommandID.PET_SHOW).setResult(5001));
         }
     }

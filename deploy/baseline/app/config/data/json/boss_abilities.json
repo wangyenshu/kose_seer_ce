@@ -29770,6 +29770,159 @@
       },
       "description": "经验特训 Lv.100",
       "catchable": false
+    },
+    {
+      "mapId": 110,
+      "param2": 1060,
+      "petId": 171,
+      "petName": "魔牙鲨",
+      "level": 80,
+      "dv": 31,
+      "ev": 0,
+      "nature": 0,
+      "abilities": [
+        2010
+      ],
+      "skills": [
+        10494,
+        10078,
+        10072,
+        10015
+      ],
+      "customHP": 3600,
+      "drops": [],
+      "rewards": {
+        "exp": 4000,
+        "coins": 4000
+      },
+      "spt": {
+        "sptId": 36,
+        "rewardItemId": 400110,
+        "noStand": true
+      },
+      "comment": "项目策划补全：当前客户端第十一门已有三项原生选择和独立房间，但服务端60、61、62号槽位从未配置。复用已上线的三种守门挑战及其完整规则，不冒称恢复原版第十一门。 属性研习·魔牙鲨；配置继承原入口1000。",
+      "mechanics": {
+        "signature": {
+          "id": "bloodScent",
+          "below": 50,
+          "bonus": 30,
+          "might": 129
+        },
+        "tacticalAI": true,
+        "statusImmune": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "immune": [
+          "sameLifeDeath"
+        ],
+        "ohkoImmune": true
+      },
+      "hint": "【血腥味】你的出战精灵体力低于50%时，它必定先手、伤害+30%。及时回血，或换上满血的精灵。"
+    },
+    {
+      "mapId": 110,
+      "param2": 1061,
+      "petId": 183,
+      "petName": "奇拉塔顿",
+      "level": 80,
+      "dv": 31,
+      "ev": 0,
+      "nature": 0,
+      "abilities": [
+        2010
+      ],
+      "skills": [
+        10521,
+        10131,
+        10520,
+        10133
+      ],
+      "customHP": 3600,
+      "drops": [],
+      "rewards": {
+        "exp": 4000,
+        "coins": 4000
+      },
+      "spt": {
+        "sptId": 39,
+        "rewardItemId": 400113,
+        "noStand": true
+      },
+      "comment": "项目策划补全：当前客户端第十一门已有三项原生选择和独立房间，但服务端60、61、62号槽位从未配置。复用已上线的三种守门挑战及其完整规则，不冒称恢复原版第十一门。 连击研习·奇拉塔顿；配置继承原入口1013。",
+      "hint": "【震波】它的地面技能命中后再震伤出战精灵1/8体力，速度-1。飞行系精灵不受影响；换精灵可清除降速。",
+      "mechanics": {
+        "signature": {
+          "id": "quake",
+          "div": 8,
+          "might": 153
+        },
+        "tacticalAI": true,
+        "statusImmune": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "immune": [
+          "sameLifeDeath"
+        ],
+        "ohkoImmune": true
+      }
+    },
+    {
+      "mapId": 110,
+      "param2": 1062,
+      "petId": 784,
+      "petName": "拜洛亚斯",
+      "level": 87,
+      "dv": 31,
+      "ev": 0,
+      "nature": 0,
+      "abilities": [
+        2010
+      ],
+      "skills": [
+        11897,
+        10165,
+        11896,
+        10164
+      ],
+      "customHP": 3600,
+      "drops": [],
+      "rewards": {
+        "exp": 4000,
+        "coins": 4000
+      },
+      "spt": {
+        "sptId": 55,
+        "rewardItemId": 400199,
+        "noStand": true
+      },
+      "comment": "项目策划补全：当前客户端第十一门已有三项原生选择和独立房间，但服务端60、61、62号槽位从未配置。复用已上线的三种守门挑战及其完整规则，不冒称恢复原版第十一门。 必中研习·拜洛亚斯；配置继承原入口1049。",
+      "mechanics": {
+        "signature": {
+          "id": "breakBlade",
+          "cut": 20,
+          "floor": 40,
+          "might": 82
+        },
+        "extraLives": 1,
+        "tacticalAI": true,
+        "statusImmune": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "immune": [
+          "sameLifeDeath"
+        ],
+        "ohkoImmune": true
+      },
+      "hint": "【破兵】两条命。它每命中一次，你刚用的攻击技能本场威力-20（最低四成）。轮换技能。第二条命起，它每回合必定先手。"
     }
   ]
 }

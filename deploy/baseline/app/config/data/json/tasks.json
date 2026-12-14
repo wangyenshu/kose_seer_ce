@@ -21,7 +21,15 @@
       "name": "防寒套装制作",
       "type": "normal",
       "requiredProgress": 3,
-      "rewards": {}
+      "uniqueRewardItems": true,
+      "rewards": {
+        "items": [
+          {
+            "itemId": 400052,
+            "count": 1
+          }
+        ]
+      }
     },
     "8": {
       "name": "西塔的珍贵回忆",
@@ -146,6 +154,33 @@
       "type": "normal",
       "requiredProgress": 1,
       "rewards": {}
+    },
+    "33": {
+      "name": "解救被困的精灵们",
+      "type": "normal",
+      "requiredProgress": 7,
+      "orderedProgress": true,
+      "uniqueRewardItems": true,
+      "rewards": {
+        "items": [
+          {
+            "itemId": 100159,
+            "count": 1
+          },
+          {
+            "itemId": 100160,
+            "count": 1
+          },
+          {
+            "itemId": 100161,
+            "count": 1
+          },
+          {
+            "itemId": 500813,
+            "count": 1
+          }
+        ]
+      }
     },
     "37": {
       "name": "帕诺星系星球测绘",
@@ -411,7 +446,7 @@
     "94": {
       "name": "能源采集",
       "type": "normal",
-      "requiredProgress": 3,
+      "requiredProgress": 4,
       "rewards": {
         "coins": 1000,
         "special": [
@@ -511,6 +546,21 @@
       "name": "繁殖任务",
       "type": "story",
       "rewards": {}
+    },
+    "131": {
+      "name": "小队训练",
+      "type": "normal",
+      "requiredProgress": 4,
+      "orderedProgress": true,
+      "rewards": {
+        "coins": 3000,
+        "special": [
+          {
+            "type": 3,
+            "value": 3000
+          }
+        ]
+      }
     },
     "133": {
       "name": "寻找迷失的心",
@@ -1232,6 +1282,13 @@
           }
         ]
       }
+    },
+    "1247": {
+      "name": "深海漩涡下的入侵",
+      "type": "normal",
+      "requiredProgress": 2,
+      "orderedProgress": true,
+      "rewards": {}
     },
     "10039": {
       "name": "时空罗盘试炼",

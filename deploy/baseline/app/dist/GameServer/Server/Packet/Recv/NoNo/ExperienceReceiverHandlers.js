@@ -16,9 +16,9 @@ const SuperAnalyzer_1 = require("../../../../Game/NoNo/SuperAnalyzer");
 const SuperNonoCoins_1 = require("../../../../Game/NoNo/SuperNonoCoins");
 const Mining_1 = require("../../../../Game/Item/Mining");
 const GachaTicket_1 = require("../../../../Game/Item/GachaTicket");
-const TrainingDevice_1 = require("../../../../Game/Map/TrainingDevice");
 const HelkaCapsule_1 = require("../../../../Game/Item/HelkaCapsule");
 const MapDayGifts = require("../../../../Game/Item/MapDayGifts");
+const TrainingDevice_1 = require("../../../../Game/Map/TrainingDevice");
 const utils_1 = require("../../../../../shared/utils");
 class PacketReceiverCount extends BaseProto_1.BaseProto {
     count;

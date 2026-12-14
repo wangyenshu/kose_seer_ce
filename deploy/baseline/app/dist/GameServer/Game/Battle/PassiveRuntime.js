@@ -1,4 +1,5 @@
 "use strict";
+const { BattleActors } = require("./BattleActors");
 /**
  * 被动特性运行时
  * 按官方精灵特效表（config/data/xml/skill_effects.xml 的 NewSe 说明）实现原子被动里不生效的特性：
@@ -64,8 +65,8 @@ class PassiveRuntime {
     // ==================== 出场 ====================
     /** 回合开始：2026 固定属性加成（每只精灵一次），2070 记录对手能力等级 */
     static OnTurnStart(battle) {
-        for (const side of ['player', 'enemy']) {
-            const pet = battle[side], foe = battle[side === 'player' ? 'enemy' : 'player'];
+        for (const side of BattleActors.Sides(battle)) {
+            const pet = battle[side], foe = BattleActors.Foe(battle, pet);
             if (!pet)
                 continue;
             const bonus = this.Args(pet, 2026);
@@ -331,8 +332,8 @@ class PassiveRuntime {
     }
     // ==================== 回合结束 ====================
     static TurnEnd(battle) {
-        for (const side of ['player', 'enemy']) {
-            const pet = battle[side], foe = battle[side === 'player' ? 'enemy' : 'player'];
+        for (const side of BattleActors.Sides(battle)) {
+            const pet = battle[side], foe = BattleActors.Foe(battle, pet);
             if (!pet?.passiveStates)
                 continue;
             const state = pet.passiveStates;

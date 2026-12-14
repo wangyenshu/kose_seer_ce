@@ -35,4 +35,9 @@ __exportStar(require("./MaterialHandlers"), exports);
 __exportStar(require("./CompassActivityHandlers"), exports);
 __exportStar(require("./MysteryMonHandler"), exports);
 __exportStar(require("./ForestMechanismHandlers"), exports);
+__exportStar(require("./SeaVortexHandler"), exports);
+__exportStar(require("./ClosedSpaceTreasureHandler"), exports);
+__exportStar(require("./KingTowerHandler"), exports);
+__exportStar(require("./TrainingPartyHandler"), exports);
+__exportStar(require("./TrainingBattleHandler"), exports);
 //# sourceMappingURL=index.js.map

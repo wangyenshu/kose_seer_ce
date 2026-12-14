@@ -288,5 +288,83 @@
     "count": 1,
     "mode": "single-player original fortress supply field",
     "assetUrl": "http://seer.61.com.tw/resource/map/700001.swf"
+  },
+  "lookoutGame": {
+    "pointsPerCoin": 100,
+    "maxCoins": 350,
+    "note": "Project rule; original server conversion is unavailable."
+  },
+  "standardGames": {
+    "mapIds": [
+      4,
+      6,
+      9
+    ],
+    "coinsPerPercent": 1,
+    "maxCoins": 100,
+    "note": "Project rule; original server conversion is unavailable."
+  },
+  "clothExchanges": {
+    "1": {
+      "input": {
+        "itemId": 400051,
+        "count": 1
+      },
+      "outputs": [
+        {
+          "itemId": 100016,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100017,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100018,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100019,
+          "count": 1,
+          "max": 1
+        }
+      ]
+    },
+    "2": {
+      "input": {
+        "itemId": 400052,
+        "count": 1
+      },
+      "outputs": [
+        {
+          "itemId": 100087,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100088,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100089,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100090,
+          "count": 1,
+          "max": 1
+        },
+        {
+          "itemId": 100091,
+          "count": 1,
+          "max": 1
+        }
+      ]
+    }
   }
 }

@@ -21,6 +21,14 @@ let AimatHandler = class AimatHandler {
             return;
         const req = new AimatReqProto_1.AimatReqProto();
         req.deserialize(body);
+        if (player.Data.mapID === 687) {
+            try {
+                await require("../../../../Game/Map/SeaVortexActivity").RecordSeaShot(player, req);
+            } catch (error) {
+                require("../../../../../shared/utils/Logger").Logger.Error("[SeaVortex] Shot progress was not saved", error);
+                await require("../../../../Game/Map/ForestMechanisms").SendForestAlert(player, "射击进度未完成保存，请稍后再试。");
+            }
+        }
         await player.MapActionManager.HandleAimat(req);
     }
 };

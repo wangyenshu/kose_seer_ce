@@ -64,7 +64,7 @@ let player;
   const uid = 417076, now = Math.floor(Date.now() / 1000), packets = [], results = [], battleEnds = [];
   await db.Execute('INSERT INTO players VALUES (?,50000,7,123,3,100,0)', [uid]);
   player = Object.create(PlayerInstance.prototype);
-  Object.assign(player, {Uid: uid, Data: new PlayerData(Object.assign(createDefaultPlayerInfo(uid, 'KingTower'), {coins: 50000, mapID: 465, superNono: 1})),
+  Object.assign(player, {Uid: uid, Data: new PlayerData(Object.assign(createDefaultPlayerInfo(uid, 'KingTower'), {coins: 50000, gold: 7, allocatableExp: 123, mapID: 465, superNono: 1})),
     EventBus: new GameEventBus(), SendPacket: async packet => { packets.push({command: packet.getCmdId(), result: packet.getResult(), body: packet.serialize('kose')}); }});
   player._playerRepo = new PlayerRepository();
   player._session = {UserID: uid, Socket: {destroyed: false}, Player: player};

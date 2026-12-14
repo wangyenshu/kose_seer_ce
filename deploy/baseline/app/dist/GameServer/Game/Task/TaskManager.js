@@ -93,6 +93,7 @@ class TaskManager extends BaseManager_1.BaseManager {
         const config = TaskConfig_1.TaskConfig.Instance.GetTask(taskId);
         if (!config || config.type === 'daily' || config.type === 'client_only')
             throw new Error('Task cannot be accepted');
+        if (taskId === 7 && ![85, 86, 87, 88].some(id => this.TaskData.IsTaskCompleted(id))) throw new Error('Previous story quest is not complete');
         if (config.parentTaskId && !this.TaskData.IsTaskCompleted(config.parentTaskId))
             throw new Error('Previous story quest is not complete');
         await (0, SaveTaskState_1.SaveAcceptedTask)(this.TaskData, taskId);
@@ -196,16 +197,22 @@ class TaskManager extends BaseManager_1.BaseManager {
      * 设置任务缓存值（业务逻辑）
      */
     async SetTaskBufferValue(taskId, index, value) {
+        if (taskId === 7) throw new Error("Task 7 requires a complete progress buffer");
+        if (taskId === 131) return require("../Battle/TrainingBattleTask").WriteValue(this.Player, index, value);
         await (0, SaveTaskState_1.SaveTaskBuffer)(this.TaskData, taskId, current => ({
             ...(current ?? { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 }), [index]: value
         }));
     }
     /** 保存旧 Nieo 任务进度的逐字节值，不将布尔进度解释为 UInt32。 */
     async SetTaskProgressBytes(taskId, bytes) {
+        if (taskId === 7) return require("./Task7").WriteProgress(this.Player, bytes);
+        if (taskId === 131) return require("../Battle/TrainingBattleTask").WriteProgress(this.Player, bytes);
         await (0, SaveTaskState_1.SaveTaskBuffer)(this.TaskData, taskId, current => ({ ...current, ...Array.from(bytes) }));
     }
     /** 保存 XIN 2204 请求中的完整任务缓存区。 */
     async SetTaskBufferBytes(taskId, bytes) {
+        if (taskId === 7) return require("./Task7").WriteBuffer(this.Player, bytes);
+        if (taskId === 131) return require("../Battle/TrainingBattleTask").WriteProgress(this.Player, bytes);
         const xinBytes = Array.from(bytes);
         await (0, SaveTaskState_1.SaveTaskBuffer)(this.TaskData, taskId, current => ({ ...current, xinBytes }));
     }
@@ -213,10 +220,13 @@ class TaskManager extends BaseManager_1.BaseManager {
      * 获取任务缓存（只读，不需要标记保存）
      */
     GetTaskBuffer(taskId) {
+        if (taskId === 7) return require("./Task7").ReadProgress(this.Player);
+        if (taskId === 131) return require("../Battle/TrainingBattleTask").ReadProgress(this.Player);
         return (0, Task96Buffer_1.DecodeTask96Buffer)(this.TaskData.GetTaskBuffer(taskId));
     }
     /** 读取 XIN 2203 响应所需的原始任务缓存区。 */
     GetTaskBufferBytes(taskId, length) {
+        if (taskId === 7) return require("./Task7").ReadBuffer(this.Player, length);
         return this.TaskData.GetTaskBufferBytes(taskId, length);
     }
 }

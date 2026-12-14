@@ -5,6 +5,7 @@ const { DecodeTask96Buffer } = require("../Task/Task96Buffer");
 const { SendForestAlert } = require("./ForestMechanisms");
 const { PacketEmpty } = require("../../Server/Packet/Send/PacketEmpty");
 const { CommandID } = require("../../../shared/protocol/CommandID");
+const { RecordSeaPirateVictory } = require("./SeaVortexActivity");
 
 function compassCalibrated(tasks) {
     const buffer = tasks.TaskBuffers.get(10039);
@@ -28,6 +29,21 @@ async function ValidateCompassEntry(player, mapId, region, config) {
 }
 
 async function GrantMapVictory(player, battle) {
+    await RecordSeaPirateVictory(player, battle);
+    const rescueStage = battle.pirateRescueStage;
+    const rescueTasks = player.TaskManager.TaskData;
+    if (Number.isInteger(rescueStage) && rescueStage >= 0 && rescueStage <= 3 &&
+        rescueTasks.IsTaskAccepted(33) && !rescueTasks.IsTaskCompleted(33)) {
+        await SaveTaskBuffer(rescueTasks, 33, current => {
+            const next = {...current};
+            const progress = current?.xinBytes ? current.xinBytes.slice()
+                : current ? DecodeTask96Buffer(current) : new Array(20).fill(0);
+            progress[rescueStage] = 1;
+            if (current?.xinBytes) next.xinBytes = progress;
+            else for (let index = 0; index < progress.length; ++index) next[index] = progress[index];
+            return next;
+        });
+    }
     if (battle.bossMapId === 10039 && battle.bossParam2 === 0 && battle.enemy.id === 804) {
         const tasks = player.TaskManager.TaskData;
         if (tasks.IsTaskAccepted(10039) && !tasks.IsTaskCompleted(10039) && compassCalibrated(tasks)) {
@@ -40,7 +56,9 @@ async function GrantMapVictory(player, battle) {
         }
         return [];
     }
-    const reward = battle.bossMapId === 684 && battle.bossParam2 === 0 && battle.enemy.id === 997
+    const reward = battle.pirateRescueStage === 3
+        ? { key: "pirate:33:medal", itemId: 500813 }
+        : battle.bossMapId === 684 && battle.bossParam2 === 0 && battle.enemy.id === 997
         ? { key: "forest:first-win:997", itemId: 400239 }
         : battle.bossMapId === 686 && [0, 1].includes(battle.bossParam2) && battle.enemy.id === 1012
             ? { key: "forest:first-win:1012", itemId: 400244 } : undefined;

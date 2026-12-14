@@ -53,7 +53,11 @@ let AchieveTitleListHandler = class AchieveTitleListHandler {
         const player = session.Player;
         if (!player)
             return;
-        const buf = Buffer.alloc(4);
+        const titles = await require('../../../../Game/Map/KingTower').GetKingTowerTitles(player);
+        if (player.Data.curTitle && !titles.includes(player.Data.curTitle)) titles.push(player.Data.curTitle);
+        const buf = Buffer.alloc(4 + titles.length * 4);
+        buf.writeUInt32BE(titles.length, 0);
+        titles.forEach((title, index) => buf.writeUInt32BE(title, 4 + index * 4));
         await player.SendPacket(new PacketAchieveTitleList(buf));
     }
 };

@@ -145,9 +145,9 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
             let committed = false;
             await driver.beginTransaction();
             try {
-                const taskRows = await driver.query('SELECT task_list, task_buffers FROM player_tasks WHERE owner_id = ?', [player.Uid]);
+                const taskRows = await driver.query('SELECT task_list, task_buffers FROM player_tasks WHERE owner_id = ?' + (taskId === 7 && DatabaseManager_1.DatabaseManager.Instance.DatabaseType === 'mysql' ? ' FOR UPDATE' : ''), [player.Uid]);
                 const itemRows = itemData
-                    ? await driver.query('SELECT item_list FROM player_items WHERE owner_id = ?', [player.Uid])
+                    ? await driver.query('SELECT item_list FROM player_items WHERE owner_id = ?' + (taskId === 7 && DatabaseManager_1.DatabaseManager.Instance.DatabaseType === 'mysql' ? ' FOR UPDATE' : ''), [player.Uid])
                     : [];
                 const petRows = petData
                     ? await driver.query('SELECT pet_list FROM player_pets WHERE owner_id = ?', [player.Uid])
@@ -159,6 +159,8 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
                 const stagedItems = itemRows[0] ? JSON.parse(itemRows[0].item_list) : [];
                 const taskList = JSON.parse(taskRows[0].task_list);
                 const taskBuffers = JSON.parse(taskRows[0].task_buffers);
+                if (taskId === 7) require("./Task7").ValidateCompletion(player, taskBuffers);
+                if (taskId === 131) require("../Battle/TrainingBattleTask").ValidateCompletion(player, taskBuffers);
                 const task = taskList[taskId];
                 if (!task || (task.status !== TaskData_1.TaskStatus.ACCEPTED && task.status !== TaskData_1.TaskStatus.IN_PROGRESS)) {
                     throw new Error('Task is not pending completion');
@@ -242,8 +244,14 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
                         taskBuffers[taskId][3] = 1;
                     }
                 }
-                for (const reward of itemRewards) {
+                const grantedItems = config.uniqueRewardItems === true
+                    ? itemRewards.filter(reward => !stagedItems.some(item => item.itemId === reward.itemId &&
+                        Number.isSafeInteger(item.count) && item.count >= reward.count))
+                    : itemRewards;
+                for (const reward of grantedItems) {
                     const existing = stagedItems.find(item => item.itemId === reward.itemId);
+                    if (taskId === 134 && (existing?.count ?? 0) + reward.count > GameConfig_1.GameConfig.GetItemById(reward.itemId).Max)
+                        throw new Error('Task 134 essence inventory is full');
                     if ((taskId === 134 || taskId === 300) && (existing?.count ?? 0) + reward.count > GameConfig_1.GameConfig.GetItemById(reward.itemId).Max)
                         throw new Error(`Task ${taskId} essence inventory is full`);
                     if (existing)
@@ -317,7 +325,7 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
                     petId: grantedPets[0]?.petId ?? 0,
                     captureTm: grantedPets[0]?.catchTime ?? 0,
                     items: [
-                        ...itemRewards,
+                        ...grantedItems,
                         ...(coins ? [{ itemId: 1, count: coins }] : []),
                         ...(experience ? [{ itemId: 3, count: experience }] : []),
                         ...(gold ? [{ itemId: 5, count: gold }] : []),

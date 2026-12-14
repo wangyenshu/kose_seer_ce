@@ -56,6 +56,7 @@ class BattleManager extends BaseManager_1.BaseManager {
     _escapingBattles = new WeakSet();
     // Packet dispatch is concurrent. Serialize consumable actions against other battle actions.
     async RunBattleAction(command, action) {
+        if (require("./TrainingBattleRuntime").IsReserved(this.Player)) { await this.Player.SendPacket(new PacketEmpty_1.PacketEmpty(command).setResult(5001)); return; }
         if (this._catchInProgress || this._petItemInProgress || this._ppSaveInProgress || this._petRecoveryInProgress) {
             await this.Player.SendPacket(new PacketEmpty_1.PacketEmpty(command).setResult(5001));
             return;
@@ -541,6 +542,7 @@ class BattleManager extends BaseManager_1.BaseManager {
      * 战斗结束时调用，将战斗中的HP变化同步回数据库
      */
     async SyncBattlePetHP() {
+        if (this._currentBattle?.nativeTraining) return;
         if (!this._currentBattle)
             return;
         // 1. 更新当前战斗精灵的HP
@@ -565,6 +567,43 @@ class BattleManager extends BaseManager_1.BaseManager {
         this._battlePetHPMap.clear();
     }
     // ==================== 战斗准备与清理 ====================
+    /** 王者之塔连续敌队；只在整队战败后结算一次。 */
+    async StartKingTowerBattle(context, acknowledge) {
+        if (this._currentBattle || this._petRecoveryInProgress || this.Player.Data.mapID !== context.entranceMapId)
+            return false;
+        const epoch = this._battleEpoch;
+        const session = this.Player.Session;
+        const playerData = this._initService.GetPlayerPet();
+        if (!playerData)
+            return false;
+        const playerPet = this._initService.BuildPlayerBattlePet(playerData);
+        const enemyTeam = context.definition.pets.map((id, index) => {
+            const config = GameConfig_1.GameConfig.GetPetById(id);
+            if (!config)
+                throw new Error('King tower species missing: ' + id);
+            const enemy = this._initService.BuildEnemyBattlePet(id, config, context.enemyLevel);
+            enemy.hp = context.definition.hp;
+            enemy.maxHp = context.definition.hp;
+            enemy.catchTime = index + 1;
+            return enemy;
+        });
+        const battle = {
+            userId: this.UserID, player: playerPet, enemy: enemyTeam[0],
+            enemyTeam, enemyIndex: 0, kingTower: context,
+            turn: 0, roundCount: 0, isOver: false, battleType: BattleModel_1.BattleType.BOSS,
+            startTime: Math.floor(Date.now() / 1000), lastHitWasCritical: false
+        };
+        await this._initService.TriggerPassiveAbilities(playerPet, battle.enemy);
+        if (this._currentBattle || this._battleEpoch !== epoch || this._petRecoveryInProgress ||
+            this.Player.Session !== session || session.Socket.destroyed || this.Player.Data.mapID !== context.entranceMapId)
+            return false;
+        this.InitializeBattle(battle);
+        this._currentBattleMapId = context.roomMapId;
+        this._currentBattleOriginalPetId = battle.enemy.id;
+        await acknowledge();
+        await this.SendReadyToFight(battle, (context.mode === 2 ? '极限塔' : '王者塔') + context.floor + '层');
+        return true;
+    }
     /** 试炼之塔点怪开战。2429 的层数据由调用方先发出。 */
     async StartFreshTowerBattle(enemyId, enemyLevel, floor) {
         if (this._currentBattle)
@@ -595,6 +634,7 @@ class BattleManager extends BaseManager_1.BaseManager {
      * 清理旧战斗数据，初始化HP记录
      */
     InitializeBattle(battle) {
+        const training = require("./TrainingBattleRuntime"); if (training.IsReserved(this.Player) && battle.nativeTraining !== training.GetTrainingBattle(this.Player)) throw new Error("Native training battle reserved");
         if (this._petRecoveryInProgress)
             throw new Error('Out-of-battle pet recovery pending');
         this._battleEpoch++;
@@ -612,6 +652,7 @@ class BattleManager extends BaseManager_1.BaseManager {
      * 清理战斗数据
      */
     CleanupBattle() {
+        if (this._currentBattle?.nativeTraining && this._currentBattle.nativeTraining.phase !== "closed") { void require("./TrainingBattleRuntime").CancelFor(this.Player, 2); return; }
         this._currentBattle = null;
         this._battlePetPPMap.clear();
         this._currentBattleSlot = -1;
@@ -836,8 +877,8 @@ class BattleManager extends BaseManager_1.BaseManager {
             if (story) {
                 const epoch = this._battleEpoch;
                 const battle = await this._initService.CreatePVEBattle(story.petId, story.level);
-                if (story.activity && (this._battleEpoch !== epoch ||
-                    require("./StoryEncounters").GetStoryEncounter(this.Player, mapId, param2) !== story)) {
+                if (this._battleEpoch !== epoch ||
+                    require("./StoryEncounters").GetStoryEncounter(this.Player, mapId, param2) !== story) {
                     await this.Player.SendPacket(new PacketEmpty_1.PacketEmpty(CommandID_1.CommandID.CHALLENGE_BOSS).setResult(5001));
                     return;
                 }
@@ -848,7 +889,22 @@ class BattleManager extends BaseManager_1.BaseManager {
                 }
                 // Original encounters use species stats, without SPT balance or first-defeat rewards.
                 battle.battleType = story.capture === true ? BattleModel_1.BattleType.PVE : BattleModel_1.BattleType.BOSS;
-                if (story.requiredItems) {
+                if (story.seaVortexPirateSlot !== undefined) battle.seaVortexPirateSlot = story.seaVortexPirateSlot;
+                if (story.taskId === 33) battle.pirateRescueStage = story.stage;
+                if (story.seaVortexRescue) {
+                    const started = await require("../Map/SeaVortexActivity").StartSeaRescueEncounter(
+                        this.Player, story,
+                        () => this._battleEpoch === epoch &&
+                            require("./StoryEncounters").GetStoryEncounter(this.Player, mapId, param2) === story,
+                        () => {
+                            this.InitializeBattle(battle);
+                            this._currentBattleMapId = mapId;
+                        });
+                    if (!started) {
+                        await this.Player.SendPacket(new PacketEmpty_1.PacketEmpty(CommandID_1.CommandID.CHALLENGE_BOSS).setResult(5001));
+                        return;
+                    }
+                } else if (story.requiredItems) {
                     const started = await require("../Map/MysteryMonActivity").StartPaidStoryEncounter(
                         this.Player, story,
                         () => this._battleEpoch === epoch &&
@@ -1164,7 +1220,8 @@ class BattleManager extends BaseManager_1.BaseManager {
         await this.EmitPetDeadEventsIfNeeded(isCurrent);
         if (!isCurrent())
             return;
-        await this.EmitRoundEndEvent(battle.turn, result.isOver, result.winner);
+        const intermediateKingEnemy = battle.kingTower && battle.enemy.hp <= 0 && battle.enemyIndex + 1 < battle.enemyTeam.length;
+        await this.EmitRoundEndEvent(battle.turn, intermediateKingEnemy ? false : result.isOver, intermediateKingEnemy ? undefined : result.winner);
         if (!isCurrent())
             return;
         if (battle.enemy.hp <= 0) {
@@ -1186,6 +1243,20 @@ class BattleManager extends BaseManager_1.BaseManager {
         const battle = this._currentBattle;
         if (!battle || !stillValid() || this._finishedBattles.has(battle))
             return;
+        if (battle.kingTower && winnerId === this.UserID) {
+            if (battle.enemy.hp > 0)
+                return;
+            if (battle.enemyIndex + 1 < battle.enemyTeam.length) {
+                battle.enemy = battle.enemyTeam[++battle.enemyIndex];
+                battle.isOver = false;
+                require('./PassiveAbilitySystem').PassiveAbilitySystem.TriggerPassiveAbilities(battle.enemy, battle.player);
+                await this.Player.SendPacket(new Battle_1.PacketChangePet(0, battle.enemy.id, battle.enemy.name,
+                    battle.enemy.level, battle.enemy.hp, battle.enemy.maxHp, battle.enemy.catchTime));
+                if (stillValid() && this._currentBattle === battle && battle.player.hp <= 0)
+                    await this.CheckPlayerPetDeath(stillValid);
+                return;
+            }
+        }
         // Claim this battle before the first await. Partial rewards must never be replayed automatically.
         this._finishedBattles.add(battle);
         const epoch = this._battleEpoch;
@@ -1194,10 +1265,26 @@ class BattleManager extends BaseManager_1.BaseManager {
         await this.SyncBattlePetHP();
         if (!isCurrent())
             return;
+        let kingSettlement;
+        if (battle.kingTower && winnerId === this.UserID) {
+            try {
+                kingSettlement = await require('../Map/KingTower').AdvanceKingTower(this.Player, battle, isCurrent);
+            } catch (error) {
+                utils_1.Logger.Error('[KingTower] Victory progress synchronization failed', error);
+                if (!isCurrent())
+                    return;
+                winnerId = 0;
+                reason = 0;
+                await require('../Map/ForestMechanisms').SendForestAlert(this.Player,
+                    '通关状态同步中断，请返回入口核对已保存进度；已到账奖励不会重复发放。');
+            }
+            if (!isCurrent())
+                return;
+        }
         const battleEndResults = BattleEffectIntegration_1.BattleEffectIntegration.OnBattleEnd(battle, winnerId);
         utils_1.Logger.Debug(`[BattleManager] 战斗结束效果: ${battleEndResults.length}个结果`);
         // PVE胜利奖励
-        let rewardItems = [];
+        let rewardItems = kingSettlement?.rewardItems || [];
         let rewardPet;
         let rewardSettlement;
         if (!isPvp && winnerId === this.UserID && battle.freshTowerLevel) {
@@ -1216,7 +1303,7 @@ class BattleManager extends BaseManager_1.BaseManager {
             const reward = await this._rewardService.ProcessVictoryReward(this.UserID, battle, this._currentBattleMapId >= 0 ? this._currentBattleMapId : undefined, this._currentBattleSlot >= 0 ? this._currentBattleSlot : undefined, this._currentBattleOriginalPetId >= 0 ? this._currentBattleOriginalPetId : undefined);
             if (!isCurrent())
                 return;
-            rewardItems = reward.rewardItems;
+            rewardItems = rewardItems.concat(reward.rewardItems);
             rewardPet = reward.rewardPet;
             rewardSettlement = { rewardStatus: reward.status, rewardFailedStage: reward.failedStage };
             if (reward.status !== 'complete') {
@@ -1235,6 +1322,15 @@ class BattleManager extends BaseManager_1.BaseManager {
         }
         // 发送战斗结束包
         await this.SendFightOverPacket(this.Player, reason, winnerId);
+        for (const title of kingSettlement?.titleIds || []) {
+            const body = Buffer.alloc(4);
+            body.writeUInt32BE(title, 0);
+            await this.Player.SendPacket({ getCmdId: () => CommandID_1.CommandID.GET_ACHIEVETITLE,
+                getResult: () => 0, serialize: () => body });
+        }
+        if (kingSettlement?.pendingRewards)
+            await require('../Map/ForestMechanisms').SendForestAlert(this.Player,
+                '通关进度和成就已保存。部分奖励已达背包上限，整理后再与入口守卫交谈即可领取。');
         if (!isCurrent())
             return;
         // PVP通知对手
@@ -1733,6 +1829,7 @@ class BattleManager extends BaseManager_1.BaseManager {
      * 玩家登出时清理战斗
      */
     async OnLogout() {
+        await require("./TrainingBattleRuntime").CancelFor(this.Player, 2);
         this._battleEpoch++;
         if (!this._currentBattle) {
             if (this._petRecoveryInProgress) {
@@ -1801,7 +1898,7 @@ class BattleManager extends BaseManager_1.BaseManager {
     async SendReadyToFight(battle, enemyNickname = '') {
         const playerNick = this.Player.Data.nick || `Player${this.UserID}`;
         const playerPets = this.BuildPlayerPetsInfo();
-        const enemyPets = [BattleConverter_1.BattleConverter.ToSimplePetInfo(battle.enemy)];
+        const enemyPets = (battle.kingTower ? battle.enemyTeam : [battle.enemy]).map(pet => BattleConverter_1.BattleConverter.ToSimplePetInfo(pet));
         // 如果是BOSS战斗，使用BOSS配置中的petName作为敌人昵称
         let actualEnemyNickname = enemyNickname;
         if (battle.bossMapId !== undefined && battle.bossParam2 !== undefined) {
@@ -1845,6 +1942,6 @@ class BattleManager extends BaseManager_1.BaseManager {
     }
 }
 exports.BattleManager = BattleManager;
-require("./ClosedSpaceQita").Install(BattleManager);
 require("./ClosedSpaceXita").Install(BattleManager);
+require("./ClosedSpaceQita").Install(BattleManager);
 //# sourceMappingURL=BattleManager.js.map

@@ -20,4 +20,6 @@ __exportStar(require("./ChangeClothHandler"), exports);
 __exportStar(require("./ItemListHandler"), exports);
 __exportStar(require("./RewardBoostHandler"), exports);
 __exportStar(require("./MultiItemBuyHandler"), exports);
+__exportStar(require("./OreSaleHandler"), exports);
+__exportStar(require("./ExchangeClothHandler"), exports);
 //# sourceMappingURL=index.js.map
