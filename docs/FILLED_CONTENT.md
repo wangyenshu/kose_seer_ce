@@ -92,7 +92,7 @@
 - 现象：射击面板里大多数投掷道具（如比格星领取的蓝色冰点 600006、红色苏果 600007、绿色罗玉 600008）的格子没有图标；扔出时什么也不发生。只有斯诺天气弹 600002、斯诺花粉 600003 正常。
 - 原因：扔出一个道具要用到三份客户端文件：格子图标 `resource/item/throw/icon/<id>.swf`、飞行图形（`resource/taskIcon.swf` 中的 `item_<id>` 类）和落地动画 `resource/item/throw/animate/<id>.swf`。Reseer 只有 6 个图标，`taskIcon.swf` 只有 `item_600002`、`item_600003`，落地动画也只有这两个。缺少飞行图形时，`ThrowPropsController` 取到空对象，报 `TypeError #1009` 并中止。
 - 修改：
-  - 图标：淘米 CDN 上还有 58 个，其中 52 个补进 Reseer（`674f0f1`）；600053、600054 在 CDN 上已没有。
+  - 图标：淘米 CDN 上还有 58 个，其中 52 个补进 Reseer（`d569d03`）；600053、600054 在 CDN 上已没有。
   - 飞行图形：CDN 上已没有 `taskIcon.swf` 的对应版本。`scripts/build-throw-props.py` 以 Reseer 的 `taskIcon.swf` 为底，为每个有图标但缺 `item_<id>` 的道具（600001 用另一套绘制，除外）加入一个类，内容就是该道具的图标、以中心为注册点，与原有两个类的做法相同。结果放在 `client/overlay/resource/taskIcon.swf`，共加入 55 个类。这是用图标代替原版飞行图形，不是原版图形。
   - 落地动画：CDN 上全部不存在，没有补。缺少时客户端静默跳过，道具飞到目标后消失，没有落地效果。
 - 服务端照原样转发 2104（`AIMAT`），不扣减道具数量；原版是否扣减，客户端看不出来，没有改。
@@ -166,9 +166,9 @@
 客户端会请求、但 Reseer 中缺少的文件，已从 `https://seer.61.com/` 原样取回，清单与 SHA-256 见 Reseer 的 `CDN_RECOVERED.md`：
 
 - `fe0ebe0`：62 个，有 `resource/task/novice.swf`、`resource/task/taskComplete.swf`、米鲁任务的 `TaskPanel_463.swf`、多个任务模块与过场动画。
-- `674f0f1`：52 个投掷道具图标（见上文"投掷道具"）。
+- `d569d03`：52 个投掷道具图标（见上文"投掷道具"）。
 
-seer-revival 已改用 `674f0f1`。本仓库的 `client/asset-cache.cjs` 仍固定从 hex3f/Reseer 的 `29bf4ac` 取文件，拿不到这些文件；要用它们，需把该文件和 `resource-tree.json` 改到 wangyenshu/Reseer 的 `674f0f1`。
+seer-revival 已改用 `d569d03`。本仓库的 `client/asset-cache.cjs` 仍固定从 hex3f/Reseer 的 `29bf4ac` 取文件，拿不到这些文件；要用它们，需把该文件和 `resource-tree.json` 改到 wangyenshu/Reseer 的 `d569d03`。
 
 ### 当前客户端不会发送
 
