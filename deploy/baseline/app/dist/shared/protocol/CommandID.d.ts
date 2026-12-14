@@ -13,7 +13,6 @@ export declare const CommandID: {
     readonly GET_IMAGE_ADDRESS: 1005;
     readonly GET_SESSION_KEY: 1006;
     readonly READ_COUNT: 1007;
-    readonly PLAYER_DISCONNECT: 10004;
     readonly MONEY_CHECK_PSW: 1101;
     readonly MONEY_BUY_PRODUCT: 1102;
     readonly MONEY_CHECK_REMAIN: 1103;

@@ -19,5 +19,6 @@ __exportStar(require("./RoomLoginHandler"), exports);
 __exportStar(require("./GetRoomAddressHandler"), exports);
 __exportStar(require("./FitmentUseringHandler"), exports);
 __exportStar(require("./FitmentAllHandler"), exports);
+__exportStar(require("./MapFitmentHandler"), exports);
 __exportStar(require("./LeaveRoomHandler"), exports);
 //# sourceMappingURL=index.js.map

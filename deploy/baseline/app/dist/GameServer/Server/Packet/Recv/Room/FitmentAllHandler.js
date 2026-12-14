@@ -22,9 +22,10 @@ let FitmentAllHandler = class FitmentAllHandler {
             return;
         try {
             Logger_1.Logger.Info(`[FitmentAllHandler] 玩家 ${player.Uid} 请求仓库家具列表`);
-            // TODO: 从数据库加载玩家的仓库家具列表
-            // 暂时返回空列表
-            const fitments = [];
+            // 基地家具与其他物品同存于物品列表（500001-599999）；摆放尚未实现，usedCount 恒为 0
+            const fitments = player.ItemManager.ItemData.ItemList
+                .filter(item => item.itemId >= 500001 && item.itemId <= 599999 && item.count > 0)
+                .map(item => ({ id: item.itemId, usedCount: 0, allCount: item.count }));
             // 构建响应
             const rsp = new FitmentAllRspProto_1.FitmentAllRspProto();
             rsp.setFitments(fitments);

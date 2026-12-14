@@ -19,5 +19,4 @@ __exportStar(require("./SystemTimeHandler"), exports);
 __exportStar(require("./MapHotHandler"), exports);
 __exportStar(require("./GetImageAddressHandler"), exports);
 __exportStar(require("./GoldOnlineCheckRemainHandler"), exports);
-__exportStar(require("./PlayerDisconnectHandler"), exports);
 //# sourceMappingURL=index.js.map

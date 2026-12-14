@@ -20,8 +20,6 @@ exports.CommandID = {
     GET_IMAGE_ADDRESS: 1005, // 获取图片地址
     GET_SESSION_KEY: 1006, // 获取会话密钥
     READ_COUNT: 1007, // 读取计数
-    // ============ 内部命令 ============
-    PLAYER_DISCONNECT: 10004, // 玩家断开连接（内部命令）
     // ============ 充值相关 ============
     MONEY_CHECK_PSW: 1101,
     MONEY_BUY_PRODUCT: 1102,
