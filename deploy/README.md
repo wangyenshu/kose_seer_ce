@@ -15,3 +15,10 @@
 4. 发布后跑 `deploy/verify-baseline.sh /opt/kose-seer`，确认现网等于本版基线。
 
 检查 git 能否重建：`git archive HEAD deploy/baseline | tar -x -C /tmp/x && deploy/verify-baseline.sh /tmp/x/deploy/baseline`。
+
+## 发布前
+
+- 先 `git fetch`，在最新的 `main` 上开工；本地落后时先合并 `main` 再提交，不要用旧分支覆盖。
+- 发布前重新核对线上要替换的文件。线上与手头的版本不一致时，以线上为准，把本次修改合进去再发，不要上传较早的整个文件。
+- 只替换本次改动的文件；服务端脚本和客户端 SWF 分开核对。
+- 修改数据库或玩家存档、删除文件等不可逆操作，事先单独确认。

@@ -78,16 +78,16 @@
     { count: 1200, title: '全图鉴传奇', desc: '捕捉+40%/伤害+10%' },
   ];
   const BOUNTIES_UI = [
-    { id: 'speed_3', name: '⚡ 闪电斩杀', desc: '3回合内胜Lv.60+BOSS' },
-    { id: 'grass_win', name: '🌿 草木克星', desc: '草系胜阿克/纳多/里奥斯' },
-    { id: 'solo_boss', name: '🔥 烈焰孤狼', desc: '无阵亡胜Lv.75+BOSS' },
-    { id: 'full_hp', name: '🛡️ 铜墙铁壁', desc: 'HP≥95%胜任意BOSS' },
-    { id: 'underdog', name: '🎯 以弱胜强', desc: '≤500种族胜Lv.70+BOSS' },
-    { id: 'hamo_6', name: '💎 龙族试炼', desc: '6回合内胜哈莫雷特' },
-    { id: 'leiyi_pure', name: '⚡ 雷神降临', desc: '无瞬杀胜雷伊' },
-    { id: 'gaiya_clean', name: '🥊 战神无双', desc: '无阵亡胜盖亚' },
-    { id: 'puni_pure', name: '👑 圣灵破壁', desc: '无瞬杀胜谱尼' },
-    { id: 'rogue_10', name: '🌌 无尽征服者', desc: '无尽爬塔过第10层' },
+    { id: 'speed_3', name: '闪电斩杀', desc: '3回合内胜Lv.60+BOSS' },
+    { id: 'grass_win', name: '草木克星', desc: '草系胜阿克/纳多/里奥斯' },
+    { id: 'solo_boss', name: '烈焰孤狼', desc: '无阵亡胜Lv.75+BOSS' },
+    { id: 'full_hp', name: '铜墙铁壁', desc: 'HP≥95%胜任意BOSS' },
+    { id: 'underdog', name: '以弱胜强', desc: '≤500种族胜Lv.70+BOSS' },
+    { id: 'hamo_6', name: '龙族试炼', desc: '6回合内胜哈莫雷特' },
+    { id: 'leiyi_pure', name: '雷神降临', desc: '无瞬杀胜雷伊' },
+    { id: 'gaiya_clean', name: '战神无双', desc: '无阵亡胜盖亚' },
+    { id: 'puni_pure', name: '圣灵破壁', desc: '无瞬杀胜谱尼' },
+    { id: 'rogue_10', name: '无尽征服者', desc: '无尽爬塔过第10层' },
   ];
   function renderProfileBanner() {
     let box = $('#account-profile-banner');
@@ -126,13 +126,13 @@
       <div class="callout" style="border-color:rgba(99,102,241,.45)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div>
-            <strong>✨ 星际养成档案 · ${esc(accountSync.nick || '#' + accountSync.uid)}</strong>
+            <strong>养成档案 · ${esc(accountSync.nick || '#' + accountSync.uid)}</strong>
             <span class="badge indigo" style="margin-left:6px">${esc(curTitle)}</span>
             <span class="badge teal" style="margin-left:4px">图鉴 ${cnt} / ${DATA.pets.length}</span>
-            <span class="badge gold" style="margin-left:4px">💎 特性晶石 ${accountSync.traitCrystals || 0}</span>
-            <span class="badge pink" style="margin-left:4px">🌌 无尽爬塔 最高第 ${rt.bestFloor} 层（当前第 ${rt.currentFloor} 层）</span>
+            <span class="badge gold" style="margin-left:4px">特性晶石 ${accountSync.traitCrystals || 0}</span>
+            <span class="badge pink" style="margin-left:4px">无尽爬塔 最高第 ${rt.bestFloor} 层（当前第 ${rt.currentFloor} 层）</span>
           </div>
-          <span style="font-size:12px;color:var(--text-secondary)">${nextM ? `距下一光环「${nextM.title}」还差 ${Math.max(0, nextM.count - cnt)} 只` : '已解锁全部图鉴光环！'}</span>
+          <span style="font-size:12px;color:var(--text-secondary)">${nextM ? `距下一光环「${nextM.title}」还差 ${Math.max(0, nextM.count - cnt)} 只` : '已解锁全部图鉴光环。'}</span>
         </div>
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
           <strong style="font-size:12px;color:var(--text-secondary)">永久光环：</strong>${unlockedHtml}
@@ -141,7 +141,7 @@
           <strong style="font-size:12px;color:var(--text-secondary)">极限赏金 (${clearedSet.size}/${BOUNTIES_UI.length})：</strong>${bountiesHtml}
         </div>
         <div style="margin-top:8px;font-size:12px;color:var(--text-secondary)">
-          <strong>🎮 游戏内入口：</strong>
+          <strong>游戏内入口：</strong>
           前往 <strong>精灵太空站（地图 102）</strong> 或 <strong>勇者之塔（地图 500）</strong> 点击场景内的发光传送门「星际试炼塔」，或点击游戏右上角「星际试炼」徽章，即可在图形面板中挑战无尽爬塔、3选1肉鸽词条、免费技能回忆与特性定向觉醒。
         </div>
       </div>`;
@@ -268,7 +268,7 @@
           renderPetTabs();
           renderPets();
           renderFusion();
-          alert(`已成功导入 ${ownedSet.size} 只精灵收集进度！`);
+          alert(`已导入 ${ownedSet.size} 只精灵的收集记录。`);
         } catch {
           alert('导入失败：JSON 格式无效。');
         }
@@ -1056,7 +1056,7 @@
          <button class="pill" type="button" data-dex-action="switch-uid" style="padding:4px 10px;font-size:12px">切换账号</button>`
       : `<form id="dex-sync-form" style="display:inline-flex;align-items:center;gap:6px">
            <input id="dex-uid-input" type="text" inputmode="numeric" placeholder="输入米米号同步账号" value="${accountSync.uid || ''}" style="width:152px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;outline:none">
-           <button class="pill active" type="submit" style="padding:4px 10px;font-size:12px" ${accountSync.syncing ? 'disabled' : ''}>${accountSync.syncing ? '同步中...' : '🔗 同步账号'}</button>
+           <button class="pill active" type="submit" style="padding:4px 10px;font-size:12px" ${accountSync.syncing ? 'disabled' : ''}>${accountSync.syncing ? '同步中...' : '同步账号'}</button>
          </form>`;
     const errHtml = accountSync.error
       ? `<span class="badge pink" style="font-size:12px">${esc(accountSync.error)}</span>`
@@ -1198,10 +1198,10 @@
       const list = DATA.fusion.fixed.filter((r) => !q || `${r.mainName} ${r.subNames.join(' ')} ${r.petName} ${r.soulName} ${r.essenceName} ${r.rare?.petName || ''}`.toLowerCase().includes(q));
       root.innerHTML = `
         <div class="callout">
-          <strong>固定配方本服优化（唯一亲本保护 · 25% 异变 + 3 发必出保底 · 免跑图高个体孵化）</strong><br>
+          <strong>固定配方的本服规则</strong><br>
           1. <strong>唯一亲本自动保护</strong>：使用三主宠（布布花/巴鲁斯/烈焰猩猩）、SPT 首胜孤品（林奇/伊洛花/上古炎兽）、依依或闪光尼尔参与融合时，<strong>原精灵不会被消耗删除，自动安全退回精灵仓库</strong>。<br>
-          2. <strong>稀有异变 25% + 防脸黑硬保底</strong>：闪光艾斯菲亚(#313)与闪光格林/埃洛(#639)异变率提升至 <strong>25%</strong>；若已拥有普通产物且未拥有异变宠则<strong>第 2 发 100% 必出异变</strong>（常规最多连续 3 发 100% 必出异变）。<br>
-          3. <strong>免跑图吸收 & 保底高个体</strong>：合成出的元神珠默认自带满能量，可直接去实验室分子转化仪赋形孵化；孵化精灵<strong>保底个体值 20~31（15% 概率直出 31 满个体）</strong>。
+          2. <strong>稀有异变 25% 与保底</strong>：闪光艾斯菲亚(#313)与闪光格林/埃洛(#639)异变率提升至 <strong>25%</strong>；若已拥有普通产物且未拥有异变宠则<strong>第 2 发 100% 必出异变</strong>（常规最多连续 3 发 100% 必出异变）。<br>
+          3. <strong>无需前往吸收点，个体值有下限</strong>：合成出的元神珠默认自带满能量，可直接去实验室分子转化仪赋形孵化；孵化精灵<strong>保底个体值 20~31（15% 概率直出 31 满个体）</strong>。
         </div>
         <div class="card-grid">${list.map((r) => `
         <article class="card" data-open-pet="${r.petId}">
@@ -1237,14 +1237,14 @@
       root.innerHTML = `
         <div class="callout">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-            <strong>什么是奇迹融合？（76 组纯野怪主宠奖池 · 未拥有优先 + 隔 1 发必出新绝版硬保底）</strong>
+            <strong>奇迹融合（76 组野怪主宠奖池，优先给未拥有的精灵）</strong>
             <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
               <span class="badge teal">奇迹池毕业 ${donePools} / ${DATA.fusion.miracles.length}</span>
               <button type="button" class="pill ${state.hideDoneMiracles ? 'active' : ''}" data-toggle-hide-done="1" style="padding:4px 10px;font-size:12px">${state.hideDoneMiracles ? '✓ 已隐藏毕业池' : '隐藏已集齐奖池'}</button>
             </span>
           </div>
-          1. <strong>素材 100% 纯野怪</strong>：投入 <strong>指定野怪终态主宠</strong> + <strong>任意同系野怪副宠（或尼尔）</strong> + <strong>1 个对应材料 + 1000 赛尔豆</strong>，合成的元神珠<strong>默认满能量免跑图，直接去右侧分子转化仪即可赋形孵化</strong>（保底个体值 20~31、15% 直出 31 满个体）。<br>
-          2. <strong>防脸黑出货硬保底</strong>：系统自动识别你背包、仓库与未孵化元神珠中已拥有的家族——奖池内<strong>尚未拥有的绝版精灵权重自动 ×4</strong>，绝不连续两发出同一只；且<strong>若上一发出了已拥有精灵，下一发（第 2 发）100% 强制只从尚未拥有的绝版精灵中产出</strong>（即使某池已全图鉴集齐，连续 N 发未出最低权重大奖也会 100% 触发硬保底必出大奖，绝不会合几十上百次不出！）。
+          1. <strong>材料都来自野怪</strong>：投入 <strong>指定野怪终态主宠</strong> + <strong>任意同系野怪副宠（或尼尔）</strong> + <strong>1 个对应材料 + 1000 赛尔豆</strong>，合成的元神珠<strong>合成时已满能量，可直接在右侧分子转化仪孵化</strong>（保底个体值 20~31、15% 直出 31 满个体）。<br>
+          2. <strong>保底规则</strong>：系统自动识别你背包、仓库与未孵化元神珠中已拥有的家族——奖池内<strong>尚未拥有的绝版精灵权重自动 ×4</strong>，不会连续两次出同一只；且<strong>若上一发出了已拥有精灵，下一发（第 2 发）100% 强制只从尚未拥有的绝版精灵中产出</strong>（即使某池已全图鉴集齐，连续 N 发未出最低权重大奖也会 100% 触发硬保底必出大奖，绝不会合几十上百次不出！）。
         </div>
         <div class="card-grid">${list.map((m) => {
           const gotCnt = m.pool.filter((p) => ownedSet.has(p.petId)).length;
@@ -1500,7 +1500,7 @@
    * 13. Module 6: 星系擂台与实用速查
    * ========================================================================= */
   const REF_TABS = [
-    ['features', '✨ 本服特色玩法与保底'],
+    ['features', '本服玩法与保底'],
     ['arena', '星系擂台'],
     ['collect', '实验室收集奖励'],
     ['elements', '属性克制矩阵'],
@@ -1517,20 +1517,20 @@
 
     if (state.refTab === 'features') {
       const rogueBuffs = [
-        ['⚡ 疾风突袭', '我方伤害 +20%（可叠加）'],
-        ['🛡️ 星际护盾', '受到伤害 -15%（可叠加）'],
-        ['💚 生命源泉', '每回合末回复 12% 最大 HP'],
-        ['🌟 吸血寄生', '造成伤害的 20% 转化为自身回复'],
-        ['🔥 狂暴输出', 'HP 低于 50% 时伤害 +45%'],
-        ['🚀 先声夺人', '前 2 回合我方伤害 +35%'],
-        ['❄️ 铁壁反伤', '受击反弹 15% 伤害给对手'],
-        ['💥 斩杀渴望', '对手 HP 低于 40% 时伤害 +35%'],
+        ['疾风突袭', '我方伤害 +20%（可叠加）'],
+        ['星际护盾', '受到伤害 -15%（可叠加）'],
+        ['生命源泉', '每回合末回复 12% 最大 HP'],
+        ['吸血寄生', '造成伤害的 20% 转化为自身回复'],
+        ['狂暴输出', 'HP 低于 50% 时伤害 +45%'],
+        ['先声夺人', '前 2 回合我方伤害 +35%'],
+        ['铁壁反伤', '受击反弹 15% 伤害给对手'],
+        ['斩杀渴望', '对手 HP 低于 40% 时伤害 +35%'],
       ];
       root.innerHTML = `<div class="card-grid">
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">🌌 无尽星际爬塔（肉鸽模式）</h3>
+              <h3 class="card-title">星际爬塔（肉鸽模式）</h3>
               <div class="card-sub">入口：精灵太空站(102) / 勇者之塔(500) 发光传送门，或右上角「试炼」徽章</div>
             </div>
             <span class="badge indigo">原生图形面板</span>
@@ -1546,10 +1546,10 @@
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">🏆 图鉴里程碑 · 6 档永久账号光环</h3>
+              <h3 class="card-title">图鉴里程碑：6 档账号光环</h3>
               <div class="card-sub">按账号历史收集图鉴数自动激活，无需手动领取</div>
             </div>
-            <span class="badge teal">收集反哺养成</span>
+            <span class="badge teal">收集带来的加成</span>
           </div>
           <ol class="step-list" style="font-size:12.5px;margin-top:8px">
             <li><strong>50 只（星际见习生）</strong>：野外捕捉率 +20%</li>
@@ -1564,27 +1564,27 @@
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">⚡ 野外 31 满个体霸主奇遇</h3>
+              <h3 class="card-title">野外 31 个体霸主</h3>
               <div class="card-sub">常规 5%（15 场必出保底）｜500 图鉴后 10%（8 场必出保底）</div>
             </div>
-            <span class="badge gold">极品胚子盲盒</span>
+            <span class="badge gold">捕获后的强化</span>
           </div>
           <div style="font-size:13px;color:var(--text-secondary);margin-top:8px;line-height:1.7">
             • 野外刷怪进战首回合战报会弹出醒目提示<strong>「⚡ 遭遇 31 满个体霸主野怪」</strong>。<br>
-            • 霸主血量略厚（1.35×，方便控血捕捉），成功捕获后自动强化为：<strong>31 满个体 + 智能匹配物/特攻极品性格（固执/开朗或保守/胆小）+ 先天特性</strong>。
+            • 霸主的体力为普通野怪的 1.35 倍，便于控血捕捉；捕获后自动获得：<strong>31 满个体 + 智能匹配物/特攻极品性格（固执/开朗或保守/胆小）+ 先天特性</strong>。
           </div>
         </article>
 
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">🧬 免费技能回忆 &amp; 特性定向觉醒</h3>
-              <div class="card-sub">在「星际试炼中心」面板 Tab 2 / Tab 3 一键操作</div>
+              <h3 class="card-title">技能回忆与特性定向觉醒</h3>
+              <div class="card-sub">在「星际试炼中心」面板 Tab 2 / Tab 3 操作</div>
             </div>
-            <span class="badge pink">告别看脸</span>
+            <span class="badge pink">不靠运气</span>
           </div>
           <div style="font-size:13px;color:var(--text-secondary);margin-top:8px;line-height:1.7">
-            • <strong>免费技能回忆</strong>：自动列出背包首发精灵<strong>全进化链</strong>所有历史技能，点击 <code>[装入1~4]</code> 免费替换，不再怕升级漏学关键技能。<br>
+            • <strong>免费技能回忆</strong>：自动列出背包首发精灵<strong>全进化链</strong>所有历史技能，点击 <code>[装入1~4]</code> 免费替换，升级时错过的技能可以找回。<br>
             • <strong>特性定向觉醒</strong>：击败 Lv.60+ BOSS（+2）、无尽爬塔、极限赏金均可获得<strong>特性晶石</strong>；花费 <strong>5 颗晶石</strong>即可在全部特性中 100% 定向赋予（如瞬杀、会心、坚硬、高热、精神等）。
           </div>
         </article>
@@ -1592,7 +1592,7 @@
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">⚔️ 经典 BOSS · 10 大极限赏金挑战</h3>
+              <h3 class="card-title">经典首领：10 项赏金挑战</h3>
               <div class="card-sub">击败对应 BOSS 自动检测发奖（10~25 特性晶石 + 3000~10000 赛尔豆）</div>
             </div>
             <span class="badge gold">策略勋章</span>
@@ -1605,8 +1605,8 @@
         <article class="card" style="cursor:default">
           <div class="card-top">
             <div>
-              <h3 class="card-title">🛡️ 全链路防脸黑硬保底 &amp; 体验减负</h3>
-              <div class="card-sub">1501 全图鉴 100% 可获取 · 零绝版死档</div>
+              <h3 class="card-title">保底规则与便利功能</h3>
+              <div class="card-sub">1501 图鉴中的精灵都有获取途径</div>
             </div>
             <span class="badge accent">全服生效</span>
           </div>
@@ -1614,7 +1614,7 @@
             <li><strong>奇迹融合 76 组纯野怪池</strong>：未拥有绝版权重 ×4，<strong>隔 1 发 100% 必出未拥有精灵</strong>；固定融合稀有异变 25% 且最多 2~3 发必出；唯一亲本（三主宠/SPT孤品等）融合自动保护退回仓库不消失。</li>
             <li><strong>野外稀有 &amp; 变身保底</strong>：同图稀有野怪刷出与变身遭遇均为<strong>连续 9 次未出、第 10 次 100% 必出</strong>；深海漩涡救援隔 1 次必出未拥有精灵。</li>
             <li><strong>BOSS 掉落保底</strong>：高阶 SPT 8 种超进化道具<strong>最多 2 次必掉</strong>；专属技能刻印最多 3 次、通用高阶刻印最多 4 次必掉。</li>
-            <li><strong>养成与操作减负</strong>：元神珠免跑图吸收直接孵化且保底 20~31 个体；战斗 3× 赛尔豆 / 2× 经验 / 50% 自动存入经验分配器；BOSS 开战首回合战报推送机制简报；<strong>剧情动画与 NPC 对话支持右上角一键跳过（或按 Space/Esc）</strong>。</li>
+            <li><strong>养成与操作</strong>：元神珠无需前往吸收点即可孵化，个体值 20~31；战斗 3× 赛尔豆 / 2× 经验 / 50% 自动存入经验分配器；BOSS 开战首回合战报推送机制简报；<strong>剧情动画与 NPC 对话支持右上角按钮跳过（或按 Space/Esc）</strong>。</li>
           </ul>
         </article>
       </div>`;
@@ -1919,19 +1919,19 @@
       banner.style.paddingBottom = '8px';
       const rows = [];
       if (mapBosses.length) {
-        rows.push(`<div style="margin-top:8px"><strong>⚔️ 本图 BOSS (${mapBosses.length})：</strong> ${mapBosses.map((b) => `<span class="badge indigo" data-open-boss="${esc(b.key)}" style="cursor:pointer;margin:2px">${petAvatar(b.petId, b.name, 'pet-avatar-sm')} ${esc(b.name)} Lv.${b.level}</span>`).join('')}</div>`);
+        rows.push(`<div style="margin-top:8px"><strong>本图 BOSS (${mapBosses.length})：</strong> ${mapBosses.map((b) => `<span class="badge indigo" data-open-boss="${esc(b.key)}" style="cursor:pointer;margin:2px">${petAvatar(b.petId, b.name, 'pet-avatar-sm')} ${esc(b.name)} Lv.${b.level}</span>`).join('')}</div>`);
       }
       if (mapMechs.length) {
-        rows.push(`<div style="margin-top:8px"><strong>⚙️ 本图机关/特殊遭遇 (${mapMechs.length})：</strong> ${mapMechs.map((m) => `<span class="badge teal" data-open-mech="${esc(m.id)}" style="cursor:pointer;margin:2px">${esc(m.title)}</span>`).join('')}</div>`);
+        rows.push(`<div style="margin-top:8px"><strong>本图机关/特殊遭遇 (${mapMechs.length})：</strong> ${mapMechs.map((m) => `<span class="badge teal" data-open-mech="${esc(m.id)}" style="cursor:pointer;margin:2px">${esc(m.title)}</span>`).join('')}</div>`);
       }
       if (mapWild && mapWild.pets?.length) {
-        rows.push(`<div style="margin-top:8px"><strong>🌿 本图野生精灵 (${mapWild.pets.length})：</strong> ${mapWild.pets.map((p) => `<span class="badge" data-open-pet="${p.petId}" style="cursor:pointer;margin:2px">${petAvatar(p.petId, p.petName, 'pet-avatar-sm')} ${esc(p.petName)} (${p.pct}%)</span>`).join('')}</div>`);
+        rows.push(`<div style="margin-top:8px"><strong>本图野生精灵 (${mapWild.pets.length})：</strong> ${mapWild.pets.map((p) => `<span class="badge" data-open-pet="${p.petId}" style="cursor:pointer;margin:2px">${petAvatar(p.petId, p.petName, 'pet-avatar-sm')} ${esc(p.petName)} (${p.pct}%)</span>`).join('')}</div>`);
       }
       if (mapBeads.length) {
-        rows.push(`<div style="margin-top:8px"><strong>🔮 本图可吸收元神珠：</strong> ${mapBeads.map((b) => `<span class="badge gold" style="margin:2px">${esc(b.name)}</span>`).join('')}</div>`);
+        rows.push(`<div style="margin-top:8px"><strong>本图可吸收元神珠：</strong> ${mapBeads.map((b) => `<span class="badge gold" style="margin:2px">${esc(b.name)}</span>`).join('')}</div>`);
       }
       if (mapArenas.length) {
-        rows.push(`<div style="margin-top:8px"><strong>🏆 本图星系擂台：</strong> ${mapArenas.map((a) => `<span class="badge pink" data-open-pet="${a.rewardPetId}" style="cursor:pointer;margin:2px">${esc(a.name)}（冠军奖励：${esc(a.rewardPetName)}）</span>`).join('')}</div>`);
+        rows.push(`<div style="margin-top:8px"><strong>本图星系擂台：</strong> ${mapArenas.map((a) => `<span class="badge pink" data-open-pet="${a.rewardPetId}" style="cursor:pointer;margin:2px">${esc(a.name)}（冠军奖励：${esc(a.rewardPetName)}）</span>`).join('')}</div>`);
       }
       if (!rows.length) {
         rows.push(`<div style="margin-top:6px;color:var(--text-secondary)">当前地图暂无特殊 BOSS 或机关，可在下方检索全服 121 位 BOSS、1497 只精灵与 76 组奇迹融合。</div>`);
@@ -1939,7 +1939,7 @@
       banner.innerHTML = `
         <div class="callout" style="border-color:var(--accent);background:var(--accent-soft)">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div><strong>📍 当前游戏所在位置：${esc(mapName)}（地图 #${mapId}）实时攻略看板</strong></div>
+            <div><strong>当前游戏所在位置：${esc(mapName)}（地图 #${mapId}）实时攻略看板</strong></div>
             <button class="pill" type="button" id="close-map-locator" style="padding:4px 10px;font-size:12px">收起看板</button>
           </div>
           ${rows.join('')}

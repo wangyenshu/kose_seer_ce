@@ -3405,8 +3405,8 @@ client/overlay/config/ServerR.xml	8255cc4df83c532613d30800715ac679fb658d7f69e999
 client/overlay/config/doorConfig.xml	77fd7035cb57e928c1e672891d64ade1746d45f61023ea0568dc7ee7be1b4e10	644	root:kose-seer
 client/overlay/dll/GroupFightDLL.swf	481fab3a2a4e11ccfeeab2cdc73ef4b0b4af643f6b1382dc982ca93c4e6bf233	644	root:kose-seer
 client/overlay/dll/NieoCore.swf	9d9081c95d7dfa8465298b982547a1b8ea63e524e6e6ddadf33b1e1af77a96c3	644	root:kose-seer
-client/overlay/guide/guide-app.js	07a5717e63cc555a49b25b5d74bfe65a814da3bc044632976570ed05e6639c22	644	root:kose-seer
-client/overlay/guide/guide-data.js	05ef86e453242d52a3f3f1ce243c13d53c844e1c9f744841b7889e2cb3f6d89b	644	root:kose-seer
+client/overlay/guide/guide-app.js	85bebe54b9a4470022c65ad1fdb0d93dca1e170811d82783ee676acd1d955b0b	644	root:kose-seer
+client/overlay/guide/guide-data.js	7666f285c3a963f08a6a6d66b14f32bb3d46e0ee8d206f73cd4a31237e08b72d	644	root:kose-seer
 client/overlay/guide/img/maps/10.jpg	e8bd393916722f36b4cc1ebf3b7199da451ceb4dfb05522819e09483e8394dce	644	root:kose-seer
 client/overlay/guide/img/maps/10039.jpg	c7fb580476da3f246f770f0076753c37b262189a8268bd0a0c3ddb16e4e91237	644	root:kose-seer
 client/overlay/guide/img/maps/102.jpg	dab74b010acb95e69c525b7cfb88061ed7e56b88fa6f33ac953472fc03428dc1	644	root:kose-seer
@@ -4965,7 +4965,7 @@ client/overlay/guide/img/pets/996.png	e7f658883771f0c0bdfcd842c0c1f9eb7e80e3e529
 client/overlay/guide/img/pets/997.png	e4b81be7b4ef9b7b42be19d1dd094feeaf04f7babb551ec3cc8cfcf5a67114fc	644	root:kose-seer
 client/overlay/guide/img/pets/998.png	91aeffe0c68d3b312aeac83bd5eaf0e68440ce725274022384e27b6a1c6243c1	644	root:kose-seer
 client/overlay/guide/img/pets/999.png	a88c5ee7f2e847e3ebf412a79b3350cc5af13a08e2c4301ecd3b440920e72e07	644	root:kose-seer
-client/overlay/guide/index.html	84ae340aa46a9d2c389d85a1d9ac3a22214773a475babaabbba2929ed29b0532	644	root:kose-seer
+client/overlay/guide/index.html	4a21c4d1f695f49cabdb6c1c6bc260aa0a8ec9fbdbdd812ec8340e93328d31b5	644	root:kose-seer
 client/overlay/ip.txt	949936342545e45f63ddc71525cc3d4e33842adbbe35a14238e66801af85b2a0	644	root:kose-seer
 client/overlay/login/Login.swf	1852965ac3353c0e8b6e5b3de1ec575e3f865f087ffc9318ee656bda219f1391	644	root:kose-seer
 client/overlay/module/com/robot/module/app/DienVideo_624.swf	921ec80d3692a47132a8f2b5c0b7e8899503409fe19d54c31c524cddde0bc10b	644	root:kose-seer
