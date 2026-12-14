@@ -43,6 +43,11 @@ const send=(session,uid,cmd,body)=>server.ProcessPacket(session,{CmdID:cmd,UserI
 const informs=player=>player.sent.filter(packet=>packet.cmd===INFORM).map(packet=>({
   type:packet.body.readUInt32BE(0),from:packet.body.readUInt32BE(4),nick:packet.body.subarray(8,24).toString('utf8').replace(/\0+$/,''),
   accept:packet.body.readUInt32BE(24),length:packet.body.length}));
+// What SQLite holds right after a reply: friend changes must not stay only in memory.
+const saved=async uid=>{
+  const [row]=await DatabaseManager.Instance.Query('SELECT friend_list, black_list, send_apply_list, receive_apply_list FROM player_friends WHERE owner_id=?',[uid]);
+  return {friends:JSON.parse(row.friend_list),black:JSON.parse(row.black_list),sent:JSON.parse(row.send_apply_list),received:JSON.parse(row.receive_apply_list)};
+};
 (async()=>{
   ConfigLoader.Instance._configDir=path.join(app,'config');ConfigLoader.Instance.Reload();
   Config.Config.database={type:'sqlite',path:path.join(tmp,'test.sqlite')};
@@ -63,38 +68,61 @@ const informs=player=>player.sent.filter(packet=>packet.cmd===INFORM).map(packet
   await send(sa,uidA,FRIEND_ADD,u32(uidB));
   assert.equal(a.sent.at(-1).cmd,FRIEND_ADD);assert.equal(a.sent.at(-1).result,0);
   assert.deepEqual(informs(b),[{type:FRIEND_ADD,from:uidA,nick:'Alpha',accept:0,length:104}],'request reaches the online target');
+  assert.deepEqual((await saved(uidA)).sent,[uidB]);assert.deepEqual((await saved(uidB)).received,[uidA],'request is saved before the reply');
   await send(sb,uidB,FRIEND_ANSWER,u32(uidA,1));
   assert.deepEqual(informs(a).at(-1),{type:FRIEND_ANSWER,from:uidB,nick:'Beta',accept:1,length:104},'acceptance reaches the requester');
   assert.ok(a.FriendManager.FriendData.FriendList.includes(uidB)&&b.FriendManager.FriendData.FriendList.includes(uidA));
   assert.equal(b.FriendManager.FriendData.ReceiveApplyList.length,0);
+  assert.deepEqual(await saved(uidA),{friends:[uidB],black:[],sent:[],received:[]});
+  assert.deepEqual(await saved(uidB),{friends:[uidA],black:[],sent:[],received:[]},'acceptance is saved for both players');
   results.push('Request and acceptance are pushed as native INFORM packets and both friend lists change');
 
   await send(sa,uidA,BLACK_ADD,u32(uidB));
   assert.equal(a.sent.at(-1).cmd,BLACK_ADD);assert.equal(a.sent.at(-1).body.readUInt32BE(0),uidB,'black-list reply carries the user');
   assert.ok(!a.FriendManager.FriendData.FriendList.includes(uidB)&&!b.FriendManager.FriendData.FriendList.includes(uidA));
   assert.ok(a.FriendManager.FriendData.BlackList.includes(uidB));
+  assert.deepEqual(await saved(uidA),{friends:[],black:[uidB],sent:[],received:[]});
+  assert.deepEqual((await saved(uidB)).friends,[],'black-listing is saved for both players');
   b.sent.length=0;await send(sb,uidB,FRIEND_ADD,u32(uidA));
   assert.equal(informs(a).filter(inform=>inform.from===uidB&&inform.type===FRIEND_ADD).length,0,'blocked player cannot reach the requester');
   await send(sa,uidA,BLACK_REMOVE,u32(uidB));
   assert.equal(a.sent.at(-1).cmd,BLACK_REMOVE);assert.ok(!a.FriendManager.FriendData.BlackList.includes(uidB));
+  assert.deepEqual((await saved(uidA)).black,[],'black-list removal is saved');
   results.push('Black-listing removes the friendship both ways, replies with the user id, and blocks new requests');
 
   await close(sb);
   a.sent.length=0;await send(sa,uidA,FRIEND_ADD,u32(uidB));
   assert.equal(a.sent.at(-1).result,0);
+  // Beta is offline and its friend data is now cached; a second request used to change only memory.
+  const uidC=await account('Gamma'),sc=connect(43004),c=await login(sc,uidC,'Gamma');
+  await send(sc,uidC,FRIEND_ADD,u32(uidB));
+  assert.equal(c.sent.at(-1).result,0);
+  assert.deepEqual((await saved(uidB)).received,[uidA,uidC],'requests to an offline, cached player are saved');
   sb=connect(43003);b=await login(sb,uidB,'Beta');
   await send(sb,uidB,GET_RELATION_LIST,Buffer.alloc(0));
   const relation=b.sent.findIndex(packet=>packet.cmd===GET_RELATION_LIST);
   assert.ok(relation>=0);
   assert.ok(informs(b).some(inform=>inform.type===FRIEND_ADD&&inform.from===uidA),'offline request is delivered after the relation list');
+  assert.ok(informs(b).some(inform=>inform.type===FRIEND_ADD&&inform.from===uidC));
   assert.ok(b.sent.findIndex(packet=>packet.cmd===INFORM)>relation);
   await send(sb,uidB,FRIEND_ANSWER,u32(uidA,0));
   assert.deepEqual(informs(a).at(-1),{type:FRIEND_ANSWER,from:uidB,nick:'Beta',accept:0,length:104},'refusal reaches the requester');
   assert.ok(!a.FriendManager.FriendData.FriendList.includes(uidB));
   assert.equal(a.FriendManager.FriendData.SendApplyList.length,0);
+  assert.deepEqual((await saved(uidA)).sent,[],'refusal is saved for the requester');
+  // Gamma goes offline; Alpha's request loads Gamma into the cache, then Beta accepts and removes Gamma.
+  await send(sb,uidB,FRIEND_ANSWER,u32(uidC,1));
+  await close(sc);
+  await send(sa,uidA,FRIEND_ADD,u32(uidC));
+  assert.deepEqual((await saved(uidC)).friends,[uidB]);
+  await send(sb,uidB,FRIEND_REMOVE,u32(uidC));
+  assert.deepEqual((await saved(uidC)).friends,[],'removal reaches an offline, cached player in SQLite');
+  assert.deepEqual((await saved(uidC)).received,[uidA]);
+  assert.deepEqual((await saved(uidB)).friends,[]);
   await send(sa,uidA,FRIEND_REMOVE,u32(uidB));
   assert.equal(a.sent.at(-1).cmd,FRIEND_REMOVE);assert.equal(a.sent.at(-1).result,0,'removal always answers so the client can update');
   results.push('Offline requests are delivered after the relation list on next login; refusal is reported');
+  results.push('Every friend change is in SQLite before the reply, including for offline players already in the cache');
 
   const mails=a.MailManager.MailData;
   mails.AddMail({id:11,mailType:3,sendTime:1700000000,senderId:uidB,senderNick:'Beta',title:'t',content:'你好，赛尔！',isRead:false,hasAttachment:false,isClaimed:false});
@@ -135,6 +163,7 @@ const informs=player=>player.sent.filter(packet=>packet.cmd===INFORM).map(packet
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
   for(const socket of sockets)if(!socket.destroyed)socket.destroy();
   if(server){await Promise.allSettled([...server._logouts]);server._registerManager.Cleanup();}
+  await new Promise(resolve=>setTimeout(resolve,250)); // let 100 ms autosaves of cached offline players finish before the DB closes
   for(const p of players)for(const data of [p.Data,p.ItemManager?.ItemData,p.PetManager?.PetData,p.TaskManager?.TaskData,p.FriendManager?.FriendData,p.MailManager?.MailData])clearTimeout(data?._saveTimer);
   for(const timer of intervals)clearInterval(timer);global.setInterval=originalSetInterval;
   await db.Shutdown();fs.rmSync(tmp,{recursive:true,force:true});

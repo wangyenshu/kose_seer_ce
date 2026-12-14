@@ -946,7 +946,7 @@ app/dist/GameServer/Game/Event/index.js	5fca11f758fbba9760d2ba7f1315c22012b1034b
 app/dist/GameServer/Game/Event/index.js.map	f6b5cc11b22e8535cf47e7e3316809fc199f4ec3a8209bc5d4264b4ce0249bd6	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.d.ts	b1841fe842c48eb77a30f5087089437a6d720e52e4720654b6466d406bad9384	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.d.ts.map	dea07ab2785e5929b5578ca78390e3d8345bc1d17571e21a650ed564445159c7	640	root:kose-seer
-app/dist/GameServer/Game/Friend/FriendManager.js	dbf7696daaaf57014942ed232e3b95bd2c9fe43a372888ade9597d2a2a718565	640	root:kose-seer
+app/dist/GameServer/Game/Friend/FriendManager.js	e87735e6c84447521da061d5502b530a72c6a60003f265d311ce4aec33f4284d	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.js.map	e5fd7e56666d31a017b42de892d0578af4537f8e09326f0c71fcb03fa593b933	640	root:kose-seer
 app/dist/GameServer/Game/Friend/index.d.ts	68a3b3ab4d18463a280e7448a365c5c87e583af42e1eed6f3f4dd29b4d05e13d	640	root:kose-seer
 app/dist/GameServer/Game/Friend/index.d.ts.map	ac88b833f2abdde63839d522b2413f67b620fff7f0a1243afdf2216396920593	640	root:kose-seer

@@ -4,6 +4,7 @@ exports.FriendManager = void 0;
 const BaseManager_1 = require("../Base/BaseManager");
 const utils_1 = require("../../../shared/utils");
 const DatabaseHelper_1 = require("../../../DataBase/DatabaseHelper");
+const DataSaver_1 = require("../../../DataBase/savers/DataSaver");
 const OnlineTracker_1 = require("../Player/OnlineTracker");
 const PlayerRepository_1 = require("../../../DataBase/repositories/Player/PlayerRepository");
 const Send_1 = require("../../Server/Packet/Send");
@@ -64,6 +65,12 @@ class FriendManager extends BaseManager_1.BaseManager {
     // - 申请与答复通过 INFORM(8001) 推送给对方；对方不在线时，申请在其下次读取关系列表时补发。
     // - FRIEND_ADD / FRIEND_ANSWER 的回包客户端不读取；FRIEND_REMOVE、BLACK_REMOVE 收到任意回包即在本地删除；
     //   BLACK_ADD 回包须带对方米米号。
+    // - FriendData 的四个列表是普通数组，push/splice 不会触发自动保存；每次修改后双方都在回包前显式保存，
+    //   否则对方离线且数据已在缓存中时，修改只留在内存里，重启后丢失。
+    async Persist(...datas) {
+        for (const data of new Set(datas.filter(Boolean)))
+            await DataSaver_1.DataSaver.Instance.Save('friend', data, true);
+    }
     async PlayerExists(uid) {
         if (!Number.isInteger(uid) || uid <= 0 || uid === this.UserID)
             return false;
@@ -113,6 +120,7 @@ class FriendManager extends BaseManager_1.BaseManager {
             else if (this.FriendData.ReceiveApplyList.includes(targetUid)) {
                 // 双方互相申请：直接成为好友，并通知双方
                 await this.MakeFriends(target, targetUid);
+                await this.Persist(this.FriendData, target);
                 await this.Inform(targetUid, CommandID_1.CommandID.FRIEND_ANSWER, 1);
                 const other = this.OnlinePlayer(targetUid);
                 const row = other ? null : await this._playerRepo.FindByUserId(targetUid);
@@ -124,6 +132,7 @@ class FriendManager extends BaseManager_1.BaseManager {
                     this.FriendData.SendApplyList.push(targetUid);
                 if (!target.ReceiveApplyList.includes(this.UserID))
                     target.ReceiveApplyList.push(this.UserID);
+                await this.Persist(this.FriendData, target);
                 await this.Inform(targetUid, CommandID_1.CommandID.FRIEND_ADD, 0);
                 utils_1.Logger.Info(`[FriendManager] 发送好友申请: ${this.UserID} -> ${targetUid}`);
             }
@@ -146,6 +155,7 @@ class FriendManager extends BaseManager_1.BaseManager {
             const target = await DatabaseHelper_1.DatabaseHelper.Instance.GetInstanceOrCreateNew_FriendData(targetUid);
             FriendManager.Remove(this.FriendData.BlackList, targetUid);
             await this.MakeFriends(target, targetUid);
+            await this.Persist(this.FriendData, target);
             await this.Inform(targetUid, CommandID_1.CommandID.FRIEND_ANSWER, 1);
             utils_1.Logger.Info(`[FriendManager] 接受好友申请: ${this.UserID} <- ${targetUid}`);
             await this.Player.SendPacket(new Send_1.PacketFriendAnswer(1));
@@ -164,6 +174,7 @@ class FriendManager extends BaseManager_1.BaseManager {
                 const target = await DatabaseHelper_1.DatabaseHelper.Instance.GetInstanceOrCreateNew_FriendData(targetUid);
                 FriendManager.Remove(this.FriendData.ReceiveApplyList, targetUid);
                 FriendManager.Remove(target.SendApplyList, this.UserID);
+                await this.Persist(this.FriendData, target);
                 await this.Inform(targetUid, CommandID_1.CommandID.FRIEND_ANSWER, 0);
                 utils_1.Logger.Info(`[FriendManager] 拒绝好友申请: ${this.UserID} <- ${targetUid}`);
             }
@@ -188,10 +199,12 @@ class FriendManager extends BaseManager_1.BaseManager {
     }
     async RemoveFriendship(targetUid) {
         FriendManager.Remove(this.FriendData.FriendList, targetUid);
+        let target = null;
         if (await this.PlayerExists(targetUid)) {
-            const target = await DatabaseHelper_1.DatabaseHelper.Instance.GetInstanceOrCreateNew_FriendData(targetUid);
+            target = await DatabaseHelper_1.DatabaseHelper.Instance.GetInstanceOrCreateNew_FriendData(targetUid);
             FriendManager.Remove(target.FriendList, this.UserID);
         }
+        await this.Persist(this.FriendData, target);
         utils_1.Logger.Info(`[FriendManager] 删除好友: ${this.UserID} -> ${targetUid}`);
     }
     /**
@@ -212,6 +225,7 @@ class FriendManager extends BaseManager_1.BaseManager {
             FriendManager.Remove(target.SendApplyList, this.UserID);
             if (!this.FriendData.BlackList.includes(targetUid))
                 this.FriendData.BlackList.push(targetUid);
+            await this.Persist(this.FriendData, target);
             utils_1.Logger.Info(`[FriendManager] 添加到黑名单: ${this.UserID} -> ${targetUid}`);
             const body = Buffer.alloc(4);
             body.writeUInt32BE(targetUid, 0);
@@ -226,8 +240,14 @@ class FriendManager extends BaseManager_1.BaseManager {
      * 从黑名单移除
      */
     async HandleRemoveFromBlacklist(targetUid) {
-        FriendManager.Remove(this.FriendData.BlackList, targetUid);
-        utils_1.Logger.Info(`[FriendManager] 从黑名单移除: ${this.UserID} -> ${targetUid}`);
+        try {
+            FriendManager.Remove(this.FriendData.BlackList, targetUid);
+            await this.Persist(this.FriendData);
+            utils_1.Logger.Info(`[FriendManager] 从黑名单移除: ${this.UserID} -> ${targetUid}`);
+        }
+        catch (error) {
+            utils_1.Logger.Error(`[FriendManager] HandleRemoveFromBlacklist failed`, error);
+        }
         // 客户端收到回包即在本地删除
         await this.Player.SendPacket(new Send_1.PacketBlackRemove(0));
     }
@@ -235,16 +255,20 @@ class FriendManager extends BaseManager_1.BaseManager {
      * 补发离线期间收到的好友申请（客户端读取关系列表后调用）
      */
     async DeliverPendingApplies() {
+        let pruned = false;
         for (const fromUid of [...this.FriendData.ReceiveApplyList]) {
             const online = this.OnlinePlayer(fromUid);
             const row = online ? null : await this._playerRepo.FindByUserId(fromUid);
             if (!online && !row) {
                 FriendManager.Remove(this.FriendData.ReceiveApplyList, fromUid);
+                pruned = true;
                 continue;
             }
             await this.Player.SendPacket(new PacketInform(CommandID_1.CommandID.FRIEND_ADD, fromUid,
                 online ? online.Data.nick : row.nick, 0, online ? online.Data.mapID : 0));
         }
+        if (pruned)
+            await this.Persist(this.FriendData);
     }
     /**
      * 获取好友列表
