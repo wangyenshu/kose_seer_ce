@@ -162,7 +162,7 @@
 - 地图 35 的赫星精灵胶囊领取（1502）：`Game/Item/HelkaCapsule.js`，每号永久一次、每次 2 个。
 - 闭锁空间 306、307 的西塔（计数 200014 与挑战）：`Game/Battle/ClosedSpaceXita.js`，59 号 18 级，306 每号一次。
 
-它们没有并入本次修改。需要时可单独应用 `kose_seer_ce-optional-house-rules.patch`，该补丁只做接线，不改这些规则。
+它们没有并入本次修改。需要时可单独应用 `kose_seer_ce-optional-house-rules.patch`，该补丁只做接线，不改这些规则：`ExperienceReceiverHandlers.js` 接入 1502、200014 和上述每日礼物类型，`BattleManager.js` 末尾调用 `ClosedSpaceXita.Install`，写法与 `scripts/build-world-experience.cjs` 相同。应用后 `scripts/test-helka-capsule.cjs`、`test-map-day-gifts.cjs`、`test-closed-space-xita.cjs` 通过。
 
 ### 已存在但未加载的其他处理器
 

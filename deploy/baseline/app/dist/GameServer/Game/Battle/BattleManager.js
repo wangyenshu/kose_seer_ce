@@ -1846,4 +1846,5 @@ class BattleManager extends BaseManager_1.BaseManager {
 }
 exports.BattleManager = BattleManager;
 require("./ClosedSpaceQita").Install(BattleManager);
+require("./ClosedSpaceXita").Install(BattleManager);
 //# sourceMappingURL=BattleManager.js.map
