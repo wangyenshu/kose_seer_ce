@@ -16,4 +16,5 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./MailGetUnreadHandler"), exports);
 __exportStar(require("./MailGetListHandler"), exports);
+__exportStar(require("./MailNativeHandlers"), exports);
 //# sourceMappingURL=index.js.map

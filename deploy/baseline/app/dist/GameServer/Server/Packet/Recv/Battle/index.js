@@ -28,6 +28,7 @@ __exportStar(require("./InviteFightCancelHandler"), exports);
 __exportStar(require("./HandleFightInviteHandler"), exports);
 __exportStar(require("./DarkPortalHandler"), exports);
 __exportStar(require("./FightLevelHandler"), exports);
+__exportStar(require("./FightSpecialPetHandler"), exports);
 //# sourceMappingURL=index.js.map
 __exportStar(require("./ArenaHandlers"), exports);
 

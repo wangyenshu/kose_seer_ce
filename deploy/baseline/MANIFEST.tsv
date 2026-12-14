@@ -946,7 +946,7 @@ app/dist/GameServer/Game/Event/index.js	5fca11f758fbba9760d2ba7f1315c22012b1034b
 app/dist/GameServer/Game/Event/index.js.map	f6b5cc11b22e8535cf47e7e3316809fc199f4ec3a8209bc5d4264b4ce0249bd6	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.d.ts	b1841fe842c48eb77a30f5087089437a6d720e52e4720654b6466d406bad9384	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.d.ts.map	dea07ab2785e5929b5578ca78390e3d8345bc1d17571e21a650ed564445159c7	640	root:kose-seer
-app/dist/GameServer/Game/Friend/FriendManager.js	4ba8882b0320b23e64360c6a9075e5c3d21fb288c31c942cfb4285611766ef92	640	root:kose-seer
+app/dist/GameServer/Game/Friend/FriendManager.js	dbf7696daaaf57014942ed232e3b95bd2c9fe43a372888ade9597d2a2a718565	640	root:kose-seer
 app/dist/GameServer/Game/Friend/FriendManager.js.map	e5fd7e56666d31a017b42de892d0578af4537f8e09326f0c71fcb03fa593b933	640	root:kose-seer
 app/dist/GameServer/Game/Friend/index.d.ts	68a3b3ab4d18463a280e7448a365c5c87e583af42e1eed6f3f4dd29b4d05e13d	640	root:kose-seer
 app/dist/GameServer/Game/Friend/index.d.ts.map	ac88b833f2abdde63839d522b2413f67b620fff7f0a1243afdf2216396920593	640	root:kose-seer
@@ -1142,6 +1142,7 @@ app/dist/GameServer/Game/Task/TaskManager.d.ts	f72fb5a8d2028d327d9cd4272a2a784cf
 app/dist/GameServer/Game/Task/TaskManager.d.ts.map	5cfee8de2f6c0d2bebbd7b165acc43d0ca7f53bac1e34befbb5c5e11810f01d3	640	root:kose-seer
 app/dist/GameServer/Game/Task/TaskManager.js	804ed85e82ff32cefa00af83269a0557cea3058697855bec7e6c8ea2de840857	640	root:kose-seer
 app/dist/GameServer/Game/Task/TaskManager.js.map	65c58ed53438b82f801cf0e882622826906da30c8e421933517b98eb916e6afe	640	root:kose-seer
+app/dist/GameServer/Game/Task/AbandonTask.js	9a4d34d359aec742271dcce131b5a6935723b4c2eb2770abbecd981bd0efe1e2	640	root:kose-seer
 app/dist/GameServer/Game/Universe/battle.js	0513b33eac2061907a78c64c0c79aac8bd662a4d79949de43a75a660ff88ea94	640	root:kose-seer
 app/dist/GameServer/Game/Universe/capture.js	a85ec3392a11b74da2c7cee740b96f10f83f41b3c2ac25a960adb24b045eb9de	640	root:kose-seer
 app/dist/GameServer/Game/Universe/discovery.js	3e0f2dc605a77617d06c2f54fe6f6e4655527853735a806a807fdfcfc48ee177	640	root:kose-seer
@@ -1219,7 +1220,7 @@ app/dist/GameServer/Server/Packet/Recv/Battle/UseSkillHandler.js	1530867a910264f
 app/dist/GameServer/Server/Packet/Recv/Battle/UseSkillHandler.js.map	b026093dda220e50bbc030ed35d27ea4b3b13210430eff593d2019840442639a	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Battle/index.d.ts	4beb12731ce7e6058330bb6402c20d450c431c67437d44afcdc1715f040b6612	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Battle/index.d.ts.map	0c027d98e3f573313fc162ab1337df0417c5b505e6f9341639ff5075a2da684b	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Battle/index.js	fb62527752e47193a454597179c8d6f1dad1f4fa8635d630fb8b67d40c0ad18d	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Battle/index.js	657e0701da3de76696187911ce887fa88b55e9ed5eaa80c2e5d124b62e3cae23	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Battle/index.js.map	fa258ccd9e242387de135c6089a1090dd2bd2c70f1a609b67d04442c9c9ca8c3	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Config/ShinyConfigHandler.d.ts	2dc5bec71c98685fe0fb62fff9518f469cd59c2d2d549c5709cc8e55f5335a7a	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Config/ShinyConfigHandler.d.ts.map	465a4b00d033c4284803ec26097b770d072d4c4c524f07eb2377fed44f3ae090	640	root:kose-seer
@@ -1271,15 +1272,15 @@ app/dist/GameServer/Server/Packet/Recv/Friend/FriendRemoveHandler.js	1971fc4dfa6
 app/dist/GameServer/Server/Packet/Recv/Friend/FriendRemoveHandler.js.map	87c70a1b3be1863fd824ab867165ed731ff5baeae83e4cfe61f3e2d980a05547	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/GetRelationListHandler.d.ts	3d576ddedb64945bcdca14c0846752f625c7a3fab80c1b43499df657e60b2420	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/GetRelationListHandler.d.ts.map	2a037fb00faa4867f961f41c454797c083e03828850950263dce2891df4cf1f0	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Friend/GetRelationListHandler.js	da4098dcce8030d04e226e3a32b51a0835fffea3b7bf21a24cd953402373333e	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Friend/GetRelationListHandler.js	49af1cb368c46aad6e2e976b7bcf06fb2cdcd5aed1da47e6089fd62647ebd7b6	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/GetRelationListHandler.js.map	de4aba3555c18a40ae92c81d81f324e7a7ccdaadf8457ee0b263f6d870a8cefe	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/SeeOnlineHandler.d.ts	8777c4da43d101923417f37389e0b4f7e0eeb834fa8595b5cbc2ca1fe268ed91	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/SeeOnlineHandler.d.ts.map	432e77122721c780b3eff3fda174f4ac57daf42724fbf039650bd16545a788a4	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/SeeOnlineHandler.js	d6b759fabbfeb47d844a4297fc54c945260f7cdcecfabc463fde82626b3a9935	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/SeeOnlineHandler.js.map	4ea0ed277ba3af3cb8ed7d0a5ae5762664de0955bc7d702f89f38b131c4face3	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Friend/index.d.ts	fda713a0b9e166b364ecf77ad5c10a96da99ee3a1d1db9b0ce9e4b869b7607ce	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Friend/index.d.ts	ad3b81930f5906c1e69699714c21f006526fabd1876f87b5512bf7808643f62d	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/index.d.ts.map	692482f4dc27f6c05fc8cee3b21a77cf611a1643ecd59bb73f3f4bd362d0cc91	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Friend/index.js	480f850420fe7f94389d64f1d974b1ef6fd871024d11a856aa0fd7d1f5413d9f	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Friend/index.js	942a7a35522929b2662c0df14ef2caffc600a283f9eb687a616bb2b4aa45efd3	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Friend/index.js.map	45f4449343dc0be7aecbbe0d75bb644372d8adbbaecbf1f049c9197e4ce670e2	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Gacha/GachaHandler.d.ts	6892dbb06cbf72e8b04f9516d25a9d3475f9d471fde8da4fa013899a250550a1	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Gacha/GachaHandler.d.ts.map	15e4fc418cbbca0cd699c0d19842fd8b47fe62011d6d81066d0392b05dbf2c8b	640	root:kose-seer
@@ -1368,8 +1369,10 @@ app/dist/GameServer/Server/Packet/Recv/Mail/MailSetReadedHandler.js	a81eb25ae9a8
 app/dist/GameServer/Server/Packet/Recv/Mail/MailSetReadedHandler.js.map	ab2a7928a490a7099bcccf11c056536343b6eba2206644ee9f6e0629cce21fbf	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Mail/index.d.ts	8a66791682cddd8888e3c8f1ed6f7b3f2c635920909d695dbb70421d8ac79604	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Mail/index.d.ts.map	3227875bf34564b99629532fae2bd22854aaea8096141d820aefbe8a537f8f96	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Mail/index.js	aa3eb9d6a84b0bbe44cf9e59b00be7edf1df6866a7da4e35438546cbabe416bf	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Mail/index.js	4ad6a14f14cba199288f31ff623349c68f5f41f500bc08e0bfad5c583b5fb3e1	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Mail/index.js.map	ec56cf34e3d884b214f5ddcafff17226098bcc1433572bd741cbeda97e7933ea	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Mail/MailNativeHandlers.d.ts	8e90a6ce0ab007c67c5e9e0544ee6621ec4a7e9f931a9485741b56285891c4f7	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Mail/MailNativeHandlers.js	b64b054112638b79e574fc97e6944fd3584cb628f7cb7d2b967e427ab54f6042	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Map/AimatHandler.d.ts	38dbf40575a8f6ddddb1325b0d5c445575de1090dd0c27cce64fa83955803eca	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Map/AimatHandler.d.ts.map	0f76783e807a802316cdf34618e4fdc551c3b8a07a4329b86d962f113dacd02e	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Map/AimatHandler.js	b409a20c7ef2ff1dd281fc47c6609709b7ac3a89c21899da59cbf5bea2f713b0	640	root:kose-seer
@@ -1706,7 +1709,7 @@ app/dist/GameServer/Server/Packet/Recv/Task/GetTaskBufHandler.d.ts.map	955d3ef97
 app/dist/GameServer/Server/Packet/Recv/Task/GetTaskBufHandler.js	ecb931b90fd01fb6257734bd27cd7845cd0b793057add248ea5ed916fa5a1613	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Task/GetTaskBufHandler.js.map	57039fec03a8a78b22ac97cf9ed995faa8634f015ddf2355260e4751983827c6	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Task/StoryStateHandlers.js	4e11b40504ef344b0ce9a62523c23056778d9cf298463aac464c4552eb5c2008	640	root:kose-seer
-app/dist/GameServer/Server/Packet/Recv/Task/Task7DeleteHandler.js	1ac4350e2d5a931bd71361bdd8161a69cbb111590674faf180ed92ee1ea1a77f	640	root:kose-seer
+app/dist/GameServer/Server/Packet/Recv/Task/Task7DeleteHandler.js	ebfa1ceca852e5bb6cd367bcb10dc68597e3b2a5673d3853c5d5772abf97d850	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Task/index.d.ts	aea20ebf524c4317f290bdd3a05769c53f0e475215ed15dab9b3a81ba1e6b1be	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Task/index.d.ts.map	461f2a5d0e5baed759543456e9cd50a3fa32b61008823228f6e34833250d3eda	640	root:kose-seer
 app/dist/GameServer/Server/Packet/Recv/Task/index.js	8ee6357ac3c436a61e798e1e2fb2da6966a63c5c179f36fbdc7692a9bebdfe9e	640	root:kose-seer

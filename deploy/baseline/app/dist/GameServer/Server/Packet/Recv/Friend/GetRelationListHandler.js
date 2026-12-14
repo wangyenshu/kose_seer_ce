@@ -24,6 +24,8 @@ let GetRelationListHandler = class GetRelationListHandler {
             Logger_1.Logger.Debug(`[GetRelationListHandler] 用户 ${player.Uid} 请求好友列表`);
             // 发送好友列表和黑名单
             await player.SendPacket(new PacketGetRelationList_1.PacketGetRelationList(player.FriendManager.GetFriendList(), player.FriendManager.GetBlackList()));
+            // 离线期间收到的好友申请在关系列表之后补发
+            await player.FriendManager.DeliverPendingApplies();
         }
         catch (error) {
             Logger_1.Logger.Error(`[GetRelationListHandler] 失败`, error);

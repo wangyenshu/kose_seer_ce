@@ -16,4 +16,10 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./GetRelationListHandler"), exports);
 __exportStar(require("./SeeOnlineHandler"), exports);
+// 2158/2159 在客户端是 REQUEST_OUT/REQUEST_ANSWER（邀请前往），不是好友/黑名单列表，FriendListHandler 与 BlackListHandler 不加载。
+__exportStar(require("./FriendAddHandler"), exports);
+__exportStar(require("./FriendAnswerHandler"), exports);
+__exportStar(require("./FriendRemoveHandler"), exports);
+__exportStar(require("./BlackAddHandler"), exports);
+__exportStar(require("./BlackRemoveHandler"), exports);
 //# sourceMappingURL=index.js.map
