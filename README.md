@@ -44,7 +44,7 @@ node server.cjs                    # 网页客户端，http://127.0.0.1:18760
 
 | 文件 | 内容 |
 | --- | --- |
-| [docs/FILLED_CONTENT.md](docs/FILLED_CONTENT.md) | 根据客户端数据补全的任务奖励、遭遇与领取类型；"错误码：N"的来源；仍未补全的内容及原因 |
+| [docs/FILLED_CONTENT.md](docs/FILLED_CONTENT.md) | 根据客户端数据补全的任务奖励、遭遇、领取类型、地图家具与投掷道具；"错误码：N"的来源；仍未补全的内容及原因 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | 2026-12 之前各次修改的说明、验证与发布记录，以及上游原始说明 |
 | [docs/SPT_BOSS_DESIGN.md](docs/SPT_BOSS_DESIGN.md)、[docs/SPT_BOSS_EXEMPTIONS.md](docs/SPT_BOSS_EXEMPTIONS.md)、[docs/SPT_BOSS_CUTOVER.md](docs/SPT_BOSS_CUTOVER.md) | SPT 首领属性与专属机制的设计、例外和切换验收 |
 | [docs/BOSS_SIGNATURES.md](docs/BOSS_SIGNATURES.md) | 首领招牌机制一览 |

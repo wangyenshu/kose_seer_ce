@@ -78,6 +78,25 @@
 - 现象：挑战返回 5001，服务端没有地图 329 区域 0 的战斗配置。
 - 修改：`story_encounters.json` 加入 287 号厄斯、29 级、可捕捉，取自 `compat/server-patches/map-story/encounters.json`（README 候选 131：三段官方客户端视频中均为 29 级）。
 
+### 地图家具：龙王殿堂与几米塔（命令 10004）
+
+- 现象：在龙王殿堂（地图 344）点右柱、等动画后点龙之骨，或点地板下的鳞片甲，角色在服务端被下线，家具没有拿到。
+- 原因：客户端用 10004（`BUY_FITMENT`）领取，`MapProcess_344` 分别发 `500640, 1` 和 `500641, 1`。基线仍在 10004 上注册了旧的内部命令 `PLAYER_DISCONNECT`，其处理器按包头的用户号移除玩家。`Game/Item/MapFitmentRewards.js` 和 `Room/MapFitmentHandler.js` 已在基线中，但 `Room/index.js` 没有加载。仓库里能领取的家具也不会出现在基地仓库：10007（`FITMENT_ALL`）固定返回空列表。
+- 修改（与 `scripts/build-world-experience.cjs` 中的接线相同）：
+  - 删去 `PLAYER_DISCONNECT` 常量和 `PlayerDisconnectHandler` 的注册与文件。没有别处发送这个命令，真实断线走 socket 关闭流程，不受影响。
+  - `Room/index.js` 加载 `MapFitmentHandler`。它只接受地图 344 的 500640、500641 和地图 334 的 500824（几米的画像）：零价、上限 1、须在该地图、每号一件；重复领取返回 103240（客户端提示"你不能拥有过多该物品!"）。商店买家具等其他 10004 请求返回 5001，不再下线。
+  - 10007 从物品列表列出 500001–599999 的家具。基地里摆放家具（10006、10008）仍未实现，摆上的家具不会保存。
+
+### 投掷道具（射击面板）
+
+- 现象：射击面板里大多数投掷道具（如比格星领取的蓝色冰点 600006、红色苏果 600007、绿色罗玉 600008）的格子没有图标；扔出时什么也不发生。只有斯诺天气弹 600002、斯诺花粉 600003 正常。
+- 原因：扔出一个道具要用到三份客户端文件：格子图标 `resource/item/throw/icon/<id>.swf`、飞行图形（`resource/taskIcon.swf` 中的 `item_<id>` 类）和落地动画 `resource/item/throw/animate/<id>.swf`。Reseer 只有 6 个图标，`taskIcon.swf` 只有 `item_600002`、`item_600003`，落地动画也只有这两个。缺少飞行图形时，`ThrowPropsController` 取到空对象，报 `TypeError #1009` 并中止。
+- 修改：
+  - 图标：淘米 CDN 上还有 58 个，其中 52 个补进 Reseer（`674f0f1`）；600053、600054 在 CDN 上已没有。
+  - 飞行图形：CDN 上已没有 `taskIcon.swf` 的对应版本。`scripts/build-throw-props.py` 以 Reseer 的 `taskIcon.swf` 为底，为每个有图标但缺 `item_<id>` 的道具（600001 用另一套绘制，除外）加入一个类，内容就是该道具的图标、以中心为注册点，与原有两个类的做法相同。结果放在 `client/overlay/resource/taskIcon.swf`，共加入 55 个类。这是用图标代替原版飞行图形，不是原版图形。
+  - 落地动画：CDN 上全部不存在，没有补。缺少时客户端静默跳过，道具飞到目标后消失，没有落地效果。
+- 服务端照原样转发 2104（`AIMAT`），不扣减道具数量；原版是否扣减，客户端看不出来，没有改。
+
 ## 沿用的补全值（无原始数据）
 
 下列内容客户端会发起，但找不到原始的等级等数据。数值是 2026-12 先前一次会话定的，按要求保留，不代表原版：
@@ -145,10 +164,12 @@
 
 ### 从淘米 CDN 补回的文件
 
-客户端会请求、但 Reseer 中缺少的 62 个文件，已从 `https://seer.61.com/` 原样取回，提交在 Reseer 的 `fe0ebe0`，清单与 SHA-256 见 Reseer 的 `CDN_RECOVERED.md`。其中有 `resource/task/novice.swf`、`resource/task/taskComplete.swf`、米鲁任务的 `TaskPanel_463.swf`、多个任务模块与过场动画。
+客户端会请求、但 Reseer 中缺少的文件，已从 `https://seer.61.com/` 原样取回，清单与 SHA-256 见 Reseer 的 `CDN_RECOVERED.md`：
 
-- seer-revival 已改用这个提交。
-- 本仓库的 `client/asset-cache.cjs` 仍固定从 hex3f/Reseer 的 `29bf4ac` 取文件，拿不到这些文件；要用它们，需把该文件和 `resource-tree.json` 改到 wangyenshu/Reseer 的 `fe0ebe0`。
+- `fe0ebe0`：62 个，有 `resource/task/novice.swf`、`resource/task/taskComplete.swf`、米鲁任务的 `TaskPanel_463.swf`、多个任务模块与过场动画。
+- `674f0f1`：52 个投掷道具图标（见上文"投掷道具"）。
+
+seer-revival 已改用 `674f0f1`。本仓库的 `client/asset-cache.cjs` 仍固定从 hex3f/Reseer 的 `29bf4ac` 取文件，拿不到这些文件；要用它们，需把该文件和 `resource-tree.json` 改到 wangyenshu/Reseer 的 `674f0f1`。
 
 ### 当前客户端不会发送
 
@@ -166,7 +187,7 @@
 
 ### 已存在但未加载的其他处理器
 
-好友与黑名单、邮件、矿石出售（2602）、装备转换（2901）、小队训练、王者之塔、深海漩涡、闭锁空间宝箱、地图家具、任务 7 等处理器文件在 `dist` 中，但没有加载。它们属于 README"地图体验完整化（开发验证）"分支，依赖该分支对其他文件和客户端的修改，或是功能开关，不在本次范围。
+好友与黑名单、邮件、矿石出售（2602）、装备转换（2901）、小队训练、王者之塔、深海漩涡、闭锁空间宝箱、任务 7 等处理器文件在 `dist` 中，但没有加载。它们属于 README"地图体验完整化（开发验证）"分支，依赖该分支对其他文件和客户端的修改，或是功能开关，不在本次范围。
 
 ## 验证
 
@@ -176,6 +197,10 @@ node scripts/test-fillable-content.cjs /tmp/app       # 扭蛋机、任务奖励
 node scripts/test-task95-suit-choice.cjs /tmp/app     # 任务 95 两种选择、非法选择、并发、回滚
 node scripts/test-training-daily-rewards.cjs /tmp/app # 任务 405 每日奖励
 node scripts/test-forgotten-essence.cjs /tmp/app      # 任务 134
+node scripts/test-map-fitment-router.cjs /tmp/app     # 10004 领取龙之骨、重复领取、重登后 10007 仓库列表
+python3 scripts/test-throw-props.py <Reseer>/gameres/root   # taskIcon.swf 与构建结果一致，每个投掷道具都有飞行图形
 ```
 
-`test-fillable-content.cjs` 在未修改的基线上会失败（第一项即找不到 3201 的处理器）。
+`test-fillable-content.cjs` 在未修改的基线上会失败（第一项即找不到 3201 的处理器）；`test-map-fitment-router.cjs` 也会失败（发出 10004 后玩家被移除）。
+
+投掷道具另在浏览器中验证过：用 seer-revival 的站点登录新号，向客户端注入 2104，修改前扔 600007 报 `TypeError #1009 at ThrowPropsController`，修改后 600006、600007、600008、600013、600014、600024 都正常飞出，只剩落地动画 404。
