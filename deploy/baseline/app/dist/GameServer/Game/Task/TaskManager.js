@@ -152,6 +152,7 @@ class TaskManager extends BaseManager_1.BaseManager {
             const inventoryIds = new Set([
                 ...(taskConfig.rewards?.items ?? []).map(item => item.itemId),
                 ...(taskConfig.rewards?.fitments ?? []).map(item => item.fitmentId),
+                ...(taskId === 95 ? taskConfig.choiceSuitItems[String(param)] : []),
             ]);
             for (const item of reward.items.filter(item => inventoryIds.has(item.itemId))) {
                 try {

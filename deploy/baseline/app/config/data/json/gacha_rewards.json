@@ -1,116 +1,101 @@
-[
-  {
-    "itemID": 490001,
-    "weight": 1,
-    "name": "上古炎兽精元",
-    "isGold": false
-  },
-  {
-    "itemID": 490002,
-    "weight": 1,
-    "name": "始祖灵兽精元",
-    "isGold": false
-  },
-  {
-    "itemID": 490003,
-    "weight": 1,
-    "name": "宝贝鲤精元",
-    "isGold": false
-  },
-  {
-    "itemID": 300001,
-    "weight": 5,
-    "name": "普通精灵胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300002,
-    "weight": 5,
-    "name": "中级精灵胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300003,
-    "weight": 5,
-    "name": "高级精灵胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300004,
-    "weight": 5,
-    "name": "超级精灵胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300011,
-    "weight": 5,
-    "name": "初级体力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300012,
-    "weight": 5,
-    "name": "中级体力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300013,
-    "weight": 5,
-    "name": "高级体力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300014,
-    "weight": 5,
-    "name": "超级体力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300015,
-    "weight": 5,
-    "name": "特级体力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300016,
-    "weight": 5,
-    "name": "初级活力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300017,
-    "weight": 5,
-    "name": "中级活力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300018,
-    "weight": 5,
-    "name": "高级活力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300019,
-    "weight": 5,
-    "name": "超级活力药剂",
-    "isGold": false
-  },
-  {
-    "itemID": 300152,
-    "weight": 5,
-    "name": "形态固定胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300153,
-    "weight": 5,
-    "name": "形态还原胶囊",
-    "isGold": false
-  },
-  {
-    "itemID": 300651,
-    "weight": 5,
-    "name": "全能学习力注入剂",
-    "isGold": false
-  }
-]
+{
+  "source": "扭蛋机奖池。原文件是数组，GachaConfig 只读取 rewards 字段，所以一直在用代码里的默认奖池；490001–490003 三个精元在客户端和服务端物品表里都不存在，已移除，其余 16 项及权重不变。",
+  "rewards": [
+    {
+      "itemID": 300001,
+      "weight": 5,
+      "name": "普通精灵胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300002,
+      "weight": 5,
+      "name": "中级精灵胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300003,
+      "weight": 5,
+      "name": "高级精灵胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300004,
+      "weight": 5,
+      "name": "超级精灵胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300011,
+      "weight": 5,
+      "name": "初级体力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300012,
+      "weight": 5,
+      "name": "中级体力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300013,
+      "weight": 5,
+      "name": "高级体力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300014,
+      "weight": 5,
+      "name": "超级体力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300015,
+      "weight": 5,
+      "name": "特级体力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300016,
+      "weight": 5,
+      "name": "初级活力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300017,
+      "weight": 5,
+      "name": "中级活力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300018,
+      "weight": 5,
+      "name": "高级活力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300019,
+      "weight": 5,
+      "name": "超级活力药剂",
+      "isGold": false
+    },
+    {
+      "itemID": 300152,
+      "weight": 5,
+      "name": "形态固定胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300153,
+      "weight": 5,
+      "name": "形态还原胶囊",
+      "isGold": false
+    },
+    {
+      "itemID": 300651,
+      "weight": 5,
+      "name": "全能学习力注入剂",
+      "isGold": false
+    }
+  ]
+}

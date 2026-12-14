@@ -65,8 +65,13 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
         throw new Error(`Unsupported task reward: ${unknown.join(',')}`);
     const bagPetLevelGain = rewards.bagPetLevelGain ?? 0;
     if (bagPetLevelGain !== 0 && bagPetLevelGain !== 1) throw new Error('Invalid quest bag level reward');
+    // Task 95: the final panel sends 1 (left, 刺蜂) or 2 (right, 锡蝶); config.choiceSuitItems lists each suit.
+    const selectedSuit = taskId === 95 ? config.choiceSuitItems?.[String(param)] : undefined;
+    if (taskId === 95 && (!Array.isArray(selectedSuit) || selectedSuit.length !== 4))
+        throw new Error('Invalid task 95 suit choice');
     const itemRewards = [
         ...(rewards.items ?? []),
+        ...(selectedSuit ?? []).map(itemId => ({ itemId, count: 1 })),
         ...(rewards.fitments ?? []).map(item => ({ itemId: item.fitmentId, count: item.count })),
     ];
     for (const reward of itemRewards) {
@@ -105,7 +110,7 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
             throw new Error('Invalid task pet reward');
         }
     }
-    if (config.type !== 'select_pet' && param !== 0 && param !== 1)
+    if (taskId !== 95 && config.type !== 'select_pet' && param !== 0 && param !== 1)
         throw new Error('Invalid task completion parameter');
     if (config.type === 'get_item' && config.targetItemId !== itemRewards[0]?.itemId) {
         throw new Error('Get-item task reward does not match target item');
@@ -182,7 +187,7 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
                 }
                 if (!mushroomTurnIn)
                     validateProgress(taskId, config, taskBuffers);
-                if (config.orderedProgress !== undefined) {
+                if (config.orderedProgress !== undefined || taskId === 95) {
                     const buffer = taskBuffers[taskId];
                     const stages = buffer.xinBytes ?? (0, Task96Buffer_1.DecodeTask96Buffer)(buffer);
                     stages[config.requiredProgress - 1] = 1;
@@ -239,6 +244,8 @@ async function CompleteConfiguredTask(player, taskId, param, config, expectedDai
                 }
                 for (const reward of itemRewards) {
                     const existing = stagedItems.find(item => item.itemId === reward.itemId);
+                    if ((taskId === 134 || taskId === 300) && (existing?.count ?? 0) + reward.count > GameConfig_1.GameConfig.GetItemById(reward.itemId).Max)
+                        throw new Error(`Task ${taskId} essence inventory is full`);
                     if (existing)
                         existing.count = addBalance(existing.count, reward.count, 'item count');
                     else

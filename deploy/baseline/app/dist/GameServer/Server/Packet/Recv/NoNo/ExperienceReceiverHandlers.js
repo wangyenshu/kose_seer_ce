@@ -16,6 +16,7 @@ const SuperAnalyzer_1 = require("../../../../Game/NoNo/SuperAnalyzer");
 const SuperNonoCoins_1 = require("../../../../Game/NoNo/SuperNonoCoins");
 const Mining_1 = require("../../../../Game/Item/Mining");
 const GachaTicket_1 = require("../../../../Game/Item/GachaTicket");
+const TrainingDevice_1 = require("../../../../Game/Map/TrainingDevice");
 const utils_1 = require("../../../../../shared/utils");
 class PacketReceiverCount extends BaseProto_1.BaseProto {
     count;
@@ -65,6 +66,8 @@ let TalkCountHandler = class TalkCountHandler {
                 count = await new SuperAnalyzer_1.SuperAnalyzer(player).Count(type);
             else if (type === 2051)
                 count = await new GachaTicket_1.GachaTicket(player).Count();
+            else if (type === TrainingDevice_1.TYPE)
+                count = await (0, TrainingDevice_1.Count)(player);
             else
                 count = await new Mining_1.Mining(player).Count(type);
             await player.SendPacket(new PacketReceiverCount(count));
@@ -103,11 +106,14 @@ let TalkCateHandler = class TalkCateHandler {
             else if (type === 2051) {
                 rewards = [await new GachaTicket_1.GachaTicket(player).Claim()];
             }
+            else if (type === TrainingDevice_1.TYPE) {
+                rewards = await (0, TrainingDevice_1.Claim)(player);
+            }
             else
                 rewards = await new Mining_1.Mining(player).Claim(type);
         }
         catch (error) {
-            await player.SendPacket(new PacketEmpty_1.PacketEmpty(CommandID_1.CommandID.TALK_CATE).setResult(error instanceof ExperienceReceiver_1.ReceiverAlreadyClaimed || error instanceof SuperAnalyzer_1.AnalyzerAlreadyClaimed ||
+            await player.SendPacket(new PacketEmpty_1.PacketEmpty(CommandID_1.CommandID.TALK_CATE).setResult(error instanceof TrainingDevice_1.TrainingDeviceAlreadyClaimed ? TrainingDevice_1.ERROR_ALREADY_CLAIMED : error instanceof ExperienceReceiver_1.ReceiverAlreadyClaimed || error instanceof SuperAnalyzer_1.AnalyzerAlreadyClaimed ||
                 error instanceof GachaTicket_1.GachaTicketAlreadyClaimed ? 5002 : 5000));
             return;
         }

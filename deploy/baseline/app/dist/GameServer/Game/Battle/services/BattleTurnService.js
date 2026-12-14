@@ -207,6 +207,7 @@ class BattleTurnService {
             case 300002:
                 return BattleCaptureSystem_1.PokeBallType.INTERMEDIATE;
             case 300003:
+            case 300008: // 赫星精灵胶囊：客户端物品表 Bonus=2，与高级精灵胶囊相同
                 return BattleCaptureSystem_1.PokeBallType.ADVANCED;
             case 300004:
                 return BattleCaptureSystem_1.PokeBallType.SUPER;
@@ -216,6 +217,7 @@ class BattleTurnService {
             case 300010:
             case 300658:
             case 300726:
+            case 300009: // 时空精灵胶囊：客户端物品表 Bonus=256，与 300006 等必中胶囊相同
                 return BattleCaptureSystem_1.PokeBallType.MASTER;
             default:
                 return undefined;

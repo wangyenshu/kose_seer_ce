@@ -45,4 +45,6 @@ __exportStar(require("./User"), exports);
 __exportStar(require("./Config"), exports);
 // 房间/家具相关Handler
 __exportStar(require("./Room"), exports);
+// 扭蛋机Handler（CMD 3201）
+__exportStar(require("./Gacha/GachaHandler"), exports);
 //# sourceMappingURL=index.js.map

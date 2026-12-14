@@ -125,5 +125,14 @@
     "taskId": 658,
     "stage": 2,
     "source": "https://news.4399.com/seer/saiergonglue/201106-08-99324.html"
+  },
+  {
+    "mapId": 329,
+    "region": 0,
+    "petId": 287,
+    "level": 29,
+    "activity": true,
+    "capture": true,
+    "source": "MapProcess_329.onFightBossHandler 的原生厄斯遭遇；官方客户端三次历史战斗画面均为29级：https://www.bilibili.com/video/BV1jy4y1R7Zo/?t=80 、https://www.bilibili.com/video/BV17e411R7Sk/?t=80 、https://www.bilibili.com/video/BV1Qg411E7Le/?t=100 。未证明其他等级不存在；沿用本服普通捕捉规则，不改现有Boss配置或捕捉概率。"
   }
 ]
